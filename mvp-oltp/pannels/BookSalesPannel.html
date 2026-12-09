@@ -32,7 +32,7 @@
   --visualization-foreground-color: #FFFFFF !important;
   --global-navbar-foreground-color: #5A5A5B !important;
   --chat-column-base: 720px !important;
-  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --chat-column-max: 720px !important;
   --color-bg: #faf9fc !important;
   --color-navbar-bg: #f9f9fb !important;
   --color-navbar-fg: #131920 !important;
@@ -516,7 +516,7 @@
 <title>ثبت خرید — بهروزرسانی موجودی</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<style nonce="n2BPW/6cdyqGnWMgWU/5rg==">
+<style nonce="o3eLD/QsbVdcmk8eIYxSuQ==">
 :root{
   --page-bg:#FFFFFF; --page-ink:#1A1816; --page-ink-soft:#6B6762; --page-ink-faint:#A7A19A;
   --page-border:#E7E3DC; --page-border-strong:#D4CEC3;
@@ -534,43 +534,22 @@ body{
   direction:rtl; font-size:14px; overflow:hidden;
 }
 button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
-input,select,textarea{font-family:inherit; border:1px solid var(--page-border-strong); border-radius:var(--radius-sm); padding:7px 9px; font-size:13.5px; background:#fff; color:var(--page-ink);}
-input:focus,select:focus,textarea:focus{outline:none; border-color:var(--page-accent);}
+input,select{font-family:inherit; border:1px solid var(--page-border-strong); border-radius:var(--radius-sm); padding:7px 9px; font-size:13.5px; background:#fff; color:var(--page-ink);}
+input:focus,select:focus{outline:none; border-color:var(--page-accent);}
 ::-webkit-scrollbar{width:8px; height:8px;}
 ::-webkit-scrollbar-thumb{background:var(--page-border-strong); border-radius:4px;}
 
 #app{display:flex; flex-direction:column; height:100vh;}
 
-/* ---------- LEDGER BAR ---------- */
-.ledger{display:flex; align-items:center; gap:28px; padding:10px 22px; background:var(--page-accent-soft); border-bottom:1px solid var(--page-border); font-size:12.5px; flex-wrap:wrap;}
-.ledger .stat{display:flex; flex-direction:column; gap:1px;}
-.ledger .stat .lbl{color:var(--page-ink-faint); font-size:10.5px; font-weight:700;}
-.ledger .stat .val{font-weight:800; font-size:14.5px; font-family:inherit;}
-.ledger .stat.debt .val{color:var(--page-red);}
-.ledger .stat.paid .val{color:var(--page-green);}
-.ledger .spacer{flex:1;}
-.ledger .evt-btn{font-size:11.5px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--page-border-strong); background:#fff; display:flex; align-items:center; gap:6px;}
-.ledger .evt-btn .badge{background:var(--page-accent); color:#fff; border-radius:999px; min-width:17px; height:17px; font-size:10px; display:flex; align-items:center; justify-content:center; padding:0 4px;}
-
 /* ---------- HEADER ---------- */
-.hd{display:flex; align-items:center; gap:16px; padding:14px 22px; border-bottom:1px solid var(--page-border); flex-wrap:wrap;}
+.hd{
+  display:flex; align-items:center; gap:18px; padding:14px 22px; border-bottom:1px solid var(--page-border); flex-wrap:wrap;
+}
 .hd h1{font-size:16px; font-weight:800; margin:0; letter-spacing:-.2px;}
 .hd .sub{font-size:11.5px; color:var(--page-ink-faint); margin-top:1px;}
-.hd-field{display:flex; align-items:center; gap:6px; position:relative;}
+.hd-field{display:flex; align-items:center; gap:6px;}
 .hd-field label{font-size:11.5px; color:var(--page-ink-faint); font-weight:700; white-space:nowrap;}
-.hd-field input, .hd-field select{min-width:110px;}
-.hd-field.time input{width:70px; text-align:center;}
-.quick-chip-row{display:flex; gap:3px;}
-.quick-chip-row button{font-size:10.5px; font-weight:700; padding:5px 8px; border-radius:6px; border:1px solid var(--page-border-strong); background:#fff; color:var(--page-ink-soft);}
-.quick-chip-row button:hover{background:var(--page-accent-soft);}
-.clock-btn{width:30px; height:30px; border-radius:7px; border:1px solid var(--page-border-strong); font-size:14px;}
-.clock-btn:hover{background:var(--page-accent-soft);}
-.clock-pop{position:absolute; top:calc(100% + 6px); left:0; background:#fff; border:1px solid var(--page-border-strong); border-radius:8px; box-shadow:0 10px 26px rgba(26,24,22,.14); z-index:60; padding:8px; display:none; min-width:180px;}
-.clock-pop.show{display:block;}
-.clock-pop .row-title{font-size:10px; color:var(--page-ink-faint); font-weight:700; padding:4px 6px 2px;}
-.clock-pop button{display:block; width:100%; text-align:right; font-size:12.5px; padding:7px 8px; border-radius:6px;}
-.clock-pop button:hover{background:var(--page-accent-soft);}
-.clock-pop hr{border:none; border-top:1px solid var(--page-border); margin:4px 0;}
+.hd-field input, .hd-field select{min-width:120px;}
 .pay-pills{display:flex; gap:4px; background:var(--page-accent-soft); border-radius:999px; padding:3px;}
 .pay-pills button{padding:6px 13px; border-radius:999px; font-size:12px; font-weight:700; color:var(--page-ink-soft);}
 .pay-pills button.active{background:var(--page-accent); color:#fff;}
@@ -579,14 +558,10 @@ input:focus,select:focus,textarea:focus{outline:none; border-color:var(--page-ac
 .draft-note .dot{width:6px; height:6px; border-radius:50%; background:var(--page-green);}
 
 /* ---------- TOOLBAR ---------- */
-.toolbar{display:flex; align-items:center; gap:10px; padding:10px 22px; border-bottom:1px solid var(--page-border); flex-wrap:wrap;}
+.toolbar{display:flex; align-items:center; gap:8px; padding:10px 22px; border-bottom:1px solid var(--page-border);}
 .toolbar .hint{font-size:11.5px; color:var(--page-ink-faint); margin-right:auto;}
 .btn-ghost{font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:7px; border:1px solid var(--page-border-strong); background:#fff; color:var(--page-ink);}
 .btn-ghost:hover{background:var(--page-accent-soft);}
-.margin-apply{display:flex; align-items:center; gap:6px; background:var(--page-amber-bg); border:1px solid #e7cf9e; border-radius:7px; padding:5px 10px;}
-.margin-apply label{font-size:11.5px; color:var(--page-amber); font-weight:700; white-space:nowrap;}
-.margin-apply input{width:54px; text-align:center; padding:5px 6px; font-size:12px;}
-.margin-apply button{font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:6px; background:var(--page-amber); color:#fff;}
 
 /* ---------- TABLE ---------- */
 .tbl-wrap{flex:1; overflow-y:auto; padding:0 22px;}
@@ -598,10 +573,9 @@ thead th{
 thead th.num, td.num{text-align:left;}
 tbody td{padding:7px 8px; border-bottom:1px solid var(--page-border); vertical-align:top;}
 tbody tr:hover{background:#FAFAF8;}
-.cell-item{position:relative; min-width:210px;}
+.cell-item{position:relative; min-width:220px;}
 .cell-item input{width:100%;}
-.item-hint{font-size:10.5px; color:var(--page-ink-faint); margin-top:3px; padding-right:2px; line-height:1.5;}
-.item-hint .trail{color:var(--page-ink-faint);}
+.item-hint{font-size:10.5px; color:var(--page-ink-faint); margin-top:3px; padding-right:2px;}
 .suggest{
   position:absolute; top:100%; right:0; left:0; background:#fff; border:1px solid var(--page-border-strong);
   border-radius:var(--radius-sm); box-shadow:0 8px 20px rgba(26,24,22,.12); z-index:40; max-height:240px; overflow-y:auto;
@@ -612,17 +586,14 @@ tbody tr:hover{background:#FAFAF8;}
 .suggest .opt .nm{font-weight:600;}
 .suggest .opt .lp{font-size:11px; color:var(--page-ink-faint); white-space:nowrap;}
 .suggest .opt.newitem{color:var(--page-amber); font-weight:700;}
-.cell-qty{width:88px;}
+.cell-qty{width:92px;}
 .cell-qty input{width:100%; text-align:left; direction:ltr;}
 .unit-toggle{display:flex; gap:3px; margin-top:4px;}
 .unit-toggle button{font-size:10.5px; padding:3px 7px; border-radius:5px; border:1px solid var(--page-border-strong); color:var(--page-ink-soft);}
 .unit-toggle button.active{background:var(--page-accent); color:#fff; border-color:var(--page-accent);}
-.cell-price{width:112px;}
+.cell-price{width:120px;}
 .cell-price input{width:100%; text-align:left; direction:ltr;}
-.cell-margin{width:74px;}
-.cell-margin input{width:100%; text-align:left; direction:ltr;}
-.price-warn{font-size:10px; color:var(--page-amber); margin-top:3px; font-weight:700;}
-.cell-total{font-weight:700; white-space:nowrap; text-align:left; direction:ltr; min-width:96px;}
+.cell-total{font-weight:700; white-space:nowrap; text-align:left; direction:ltr; min-width:100px;}
 .cell-del{width:32px; text-align:center;}
 .cell-del button{width:26px; height:26px; border-radius:6px; color:var(--page-ink-faint);}
 .cell-del button:hover{background:var(--page-red-bg); color:var(--page-red);}
@@ -638,10 +609,6 @@ tbody tr:hover{background:#FAFAF8;}
 .ft-totals{display:flex; flex-direction:column; gap:2px; min-width:200px;}
 .ft-totals .row{display:flex; justify-content:space-between; font-size:12.5px; color:var(--page-ink-soft); gap:16px;}
 .ft-totals .grand{font-size:19px; font-weight:800; color:var(--page-ink); margin-top:4px;}
-.ft-split{display:flex; gap:10px; font-size:12px; margin-top:4px;}
-.ft-split .chip{padding:3px 9px; border-radius:999px; font-weight:700;}
-.ft-split .chip.cash{background:var(--page-green-bg); color:var(--page-green);}
-.ft-split .chip.credit{background:var(--page-red-bg); color:var(--page-red);}
 .ft-cash{display:flex; flex-direction:column; gap:6px; flex:1; min-width:260px;}
 .ft-cash .amt-row{display:flex; gap:6px; align-items:center;}
 .ft-cash input{width:140px; text-align:left; direction:ltr; font-weight:700;}
@@ -660,53 +627,19 @@ tbody tr:hover{background:#FAFAF8;}
 .save-btn:hover{background:#000;}
 .save-btn:disabled{background:var(--page-ink-faint); cursor:not-allowed;}
 
-/* ---------- ORDERS HISTORY TABLE ---------- */
-.orders-section{border-top:1px solid var(--page-border); padding:14px 22px 18px; max-height:220px; overflow-y:auto; display:none;}
-.orders-section.show{display:block;}
-.orders-section h2{font-size:12.5px; font-weight:800; margin:0 0 8px; color:var(--page-ink-soft);}
-.orders-table{width:100%; border-collapse:collapse; font-size:12.5px;}
-.orders-table th{text-align:right; color:var(--page-ink-faint); font-weight:700; padding:6px 8px; border-bottom:1px solid var(--page-border-strong); font-size:11px;}
-.orders-table th.num, .orders-table td.num{text-align:left;}
-.orders-table td{padding:7px 8px; border-bottom:1px solid var(--page-border); color:var(--page-ink);}
-.orders-table tr:hover td{background:#FAFAF8;}
-.tag-status{font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px;}
-.tag-status.settled{background:var(--page-green-bg); color:var(--page-green);}
-.tag-status.owed{background:var(--page-red-bg); color:var(--page-red);}
-
-/* ---------- EVENTS DRAWER ---------- */
+/* ---------- RESULT / TOAST ---------- */
 .overlay{position:fixed; inset:0; background:rgba(26,24,22,.35); z-index:100; display:none; align-items:center; justify-content:center;}
 .overlay.show{display:flex;}
-.drawer-box{background:#fff; border-radius:14px; width:440px; max-width:92vw; max-height:84vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,.2);}
-.drawer-head{padding:16px 20px; border-bottom:1px solid var(--page-border); display:flex; justify-content:space-between; align-items:center;}
-.drawer-head h3{margin:0; font-size:15px; font-weight:800;}
-.drawer-head button{width:28px; height:28px; border-radius:7px;}
-.drawer-head button:hover{background:var(--page-accent-soft);}
-.ev-list{padding:6px 10px;}
-.ev-row{display:flex; gap:10px; padding:9px 10px; border-bottom:1px solid var(--page-border);}
-.ev-row:last-child{border-bottom:none;}
-.ev-dot{width:8px; height:8px; border-radius:50%; margin-top:5px; flex-shrink:0;}
-.ev-dot.add{background:var(--page-green);}
-.ev-dot.del{background:var(--page-red);}
-.ev-dot.save{background:var(--page-accent);}
-.ev-dot.edit{background:var(--page-amber);}
-.ev-txt{font-size:12.5px;}
-.ev-time{font-size:10.5px; color:var(--page-ink-faint); margin-top:2px;}
-.ev-empty{text-align:center; color:var(--page-ink-faint); padding:30px; font-size:12.5px;}
-
-/* ---------- RESULT MODAL ---------- */
 .result-box{background:#fff; border-radius:14px; width:460px; max-width:92vw; max-height:84vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,.2);}
 .result-head{padding:18px 20px; border-bottom:1px solid var(--page-border); display:flex; justify-content:space-between; align-items:center;}
 .result-head h3{margin:0; font-size:16px; font-weight:800;}
 .result-head .ok{color:var(--page-green); font-size:13px; font-weight:700;}
 .result-body{padding:16px 20px;}
-.result-line{padding:9px 0; border-bottom:1px solid var(--page-border); font-size:13px;}
+.result-line{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--page-border); font-size:13px;}
 .result-line:last-child{border-bottom:none;}
-.result-line .top{display:flex; justify-content:space-between;}
 .result-line .nm{font-weight:700;}
 .result-line .delta{color:var(--page-green); font-weight:700;}
-.result-line .meta{font-size:11px; color:var(--page-ink-faint); margin-top:3px; line-height:1.6;}
-.result-line .margin-note{font-size:11px; color:var(--page-amber); margin-top:2px; font-weight:600;}
-.result-line .margin-note.none{color:var(--page-ink-faint); font-weight:400;}
+.result-line .meta{font-size:11px; color:var(--page-ink-faint); margin-top:2px;}
 .result-foot{padding:14px 20px; border-top:1px solid var(--page-border);}
 .result-foot button{width:100%; background:var(--page-accent); color:#fff; font-weight:700; padding:11px; border-radius:8px; font-size:13.5px;}
 
@@ -716,24 +649,12 @@ tbody tr:hover{background:#FAFAF8;}
 </head>
 <body>
 <div id="app">
-  <div class="ledger" id="ledgerBar"></div>
-
   <div class="hd">
     <div>
       <h1>ثبت خرید</h1>
       <div class="sub">فوکوس: فقط افزودن ردیف خرید و بهروزرسانی موجودی</div>
     </div>
-    <div class="hd-field">
-      <label>تاریخ خرید</label>
-      <input id="purchaseDate" type="text">
-      <div class="quick-chip-row" id="dateChips"></div>
-    </div>
-    <div class="hd-field time">
-      <label>ساعت</label>
-      <input id="purchaseTime" type="text">
-      <button class="clock-btn" id="clockToggle">⏱</button>
-      <div class="clock-pop" id="clockPop"></div>
-    </div>
+    <div class="hd-field"><label>تاریخ</label><input id="purchaseDate" type="text"></div>
     <div class="hd-field">
       <label>تأمینکننده</label>
       <select id="supplierSelect">
@@ -758,11 +679,6 @@ tbody tr:hover{background:#FAFAF8;}
   <div class="toolbar">
     <button class="btn-ghost" id="copyLastBtn">↻ کپی از خرید قبلی</button>
     <button class="btn-ghost" id="addRowBtn">+ ردیف جدید</button>
-    <div class="margin-apply">
-      <label>اعمال سود به همه</label>
-      <input id="globalMarginInput" placeholder="٪">
-      <button id="globalMarginBtn">اعمال</button>
-    </div>
     <span class="hint">Enter: ردیف بعدی · Tab: جابهجایی فیلد · Ctrl+Enter: ذخیره</span>
   </div>
 
@@ -770,11 +686,10 @@ tbody tr:hover{background:#FAFAF8;}
     <table>
       <thead>
         <tr>
-          <th style="width: 32px;">#</th>
+          <th style="width: 36px;">#</th>
           <th>کالا</th>
-          <th class="num">تعداد و واحد</th>
+          <th class="num">مقدار و واحد</th>
           <th class="num">قیمت واحد (تومان)</th>
-          <th class="num">سود ٪</th>
           <th class="num">جمع ردیف</th>
           <th></th>
         </tr>
@@ -789,18 +704,6 @@ tbody tr:hover{background:#FAFAF8;}
     <div class="ft-spacer"></div>
     <button class="save-btn" id="saveBtn">ثبت و بهروزرسانی موجودی</button>
   </div>
-
-  <div class="orders-section" id="ordersSection">
-    <h2>سفارشهای ثبتشده</h2>
-    <div style="overflow-x: auto;"><table class="orders-table" id="ordersTable"></table></div>
-  </div>
-</div>
-
-<div class="overlay" id="eventsOverlay">
-  <div class="drawer-box">
-    <div class="drawer-head"><h3>رویدادهای ثبتشده</h3><button id="eventsClose">✕</button></div>
-    <div class="ev-list" id="eventsList"></div>
-  </div>
 </div>
 
 <div class="overlay" id="resultOverlay">
@@ -809,7 +712,7 @@ tbody tr:hover{background:#FAFAF8;}
 
 <div class="toast" id="toast"></div>
 
-<script id="seedData" type="application/json">[{"id": 1, "name": "شیر پرچرب کاله", "category": "لبنیات", "purchase_unit": "کارتن", "usage_unit": "لیتر", "conversion_factor": 12, "current_stock": 12, "avg_cost": 65000, "last_price": 780000, "last_price_date": "۲ هفته پیش", "sale_price": 0, "history": [{"d": "۲۰ آبان ۱۴۰۴", "t": "۱۰:۱۵", "price": 740000}, {"d": "۴ آذر ۱۴۰۴", "t": "۰۹:۴۰", "price": 780000}]}, {"id": 2, "name": "دانه قهوه", "category": "قهوه", "purchase_unit": "کیلوگرم", "usage_unit": "گرم", "conversion_factor": 1000, "current_stock": 4000, "avg_cost": 820, "last_price": 820000, "last_price_date": "۱۰ روز پیش", "sale_price": 0, "history": [{"d": "۱۵ آبان ۱۴۰۴", "t": "۱۱:۰۰", "price": 790000}, {"d": "۲۶ آذر ۱۴۰۴", "t": "۱۶:۲۰", "price": 820000}]}, {"id": 3, "name": "شکر", "category": "بار", "purchase_unit": "کیلوگرم", "usage_unit": "گرم", "conversion_factor": 1000, "current_stock": 8000, "avg_cost": 45, "last_price": 45000, "last_price_date": "۳ هفته پیش", "sale_price": 0, "history": [{"d": "۱۰ آبان ۱۴۰۴", "t": "۰۸:۳۰", "price": 45000}]}, {"id": 4, "name": "کروسان ساده", "category": "نانوایی", "purchase_unit": "بسته (۱۲ عددی)", "usage_unit": "عدد", "conversion_factor": 12, "current_stock": 24, "avg_cost": 16667, "last_price": 200000, "last_price_date": "۱ هفته پیش", "sale_price": 95000, "history": [{"d": "۲۸ آذر ۱۴۰۴", "t": "۰۹:۱۰", "price": 200000}]}, {"id": 5, "name": "شیر بادام", "category": "لبنیات", "purchase_unit": "بطری (۱ لیتری)", "usage_unit": "میلیلیتر", "conversion_factor": 1000, "current_stock": 3000, "avg_cost": 95, "last_price": 95000, "last_price_date": "۵ روز پیش", "sale_price": 0, "history": [{"d": "۱ آذر ۱۴۰۴", "t": "۱۳:۰۰", "price": 90000}, {"d": "۳۰ آذر ۱۴۰۴", "t": "۱۰:۰۵", "price": 95000}]}, {"id": 6, "name": "لیوان کاغذی بزرگ", "category": "بستهبندی", "purchase_unit": "کارتن (۵۰ عددی)", "usage_unit": "عدد", "conversion_factor": 50, "current_stock": 150, "avg_cost": 3000, "last_price": 150000, "last_price_date": "۱ ماه پیش", "sale_price": 0, "history": [{"d": "۵ آبان ۱۴۰۴", "t": "۱۲:۰۰", "price": 150000}]}, {"id": 7, "name": "شربت وانیل", "category": "افزودنی", "purchase_unit": "بطری (۷۵۰ میلیلیتری)", "usage_unit": "میلیلیتر", "conversion_factor": 750, "current_stock": 750, "avg_cost": 240, "last_price": 180000, "last_price_date": "۲ هفته پیش", "sale_price": 0, "history": [{"d": "۲۱ آذر ۱۴۰۴", "t": "۱۴:۳۰", "price": 180000}]}, {"id": 8, "name": "تخممرغ", "category": "بار", "purchase_unit": "شانه (۳۰ عددی)", "usage_unit": "عدد", "conversion_factor": 30, "current_stock": 30, "avg_cost": 7000, "last_price": 210000, "last_price_date": "۴ روز پیش", "sale_price": 0, "history": [{"d": "۲۷ آذر ۱۴۰۴", "t": "۰۹:۰۰", "price": 210000}]}]</script>
+<script id="seedData" type="application/json">[{"id": 1, "name": "شیر پرچرب کاله", "category": "لبنیات", "purchase_unit": "کارتن", "usage_unit": "لیتر", "conversion_factor": 12, "current_stock": 12, "avg_cost": 65000, "last_price": 780000, "last_price_date": "۲ هفته پیش"}, {"id": 2, "name": "دانه قهوه", "category": "قهوه", "purchase_unit": "کیلوگرم", "usage_unit": "گرم", "conversion_factor": 1000, "current_stock": 4000, "avg_cost": 820, "last_price": 820000, "last_price_date": "۱۰ روز پیش"}, {"id": 3, "name": "شکر", "category": "بار", "purchase_unit": "کیلوگرم", "usage_unit": "گرم", "conversion_factor": 1000, "current_stock": 8000, "avg_cost": 45, "last_price": 45000, "last_price_date": "۳ هفته پیش"}, {"id": 4, "name": "کروسان ساده", "category": "نانوایی", "purchase_unit": "بسته (۱۲ عددی)", "usage_unit": "عدد", "conversion_factor": 12, "current_stock": 24, "avg_cost": 16667, "last_price": 200000, "last_price_date": "۱ هفته پیش"}, {"id": 5, "name": "شیر بادام", "category": "لبنیات", "purchase_unit": "بطری (۱ لیتری)", "usage_unit": "میلیلیتر", "conversion_factor": 1000, "current_stock": 3000, "avg_cost": 95, "last_price": 95000, "last_price_date": "۵ روز پیش"}, {"id": 6, "name": "لیوان کاغذی بزرگ", "category": "بستهبندی", "purchase_unit": "کارتن (۵۰ عددی)", "usage_unit": "عدد", "conversion_factor": 50, "current_stock": 150, "avg_cost": 3000, "last_price": 150000, "last_price_date": "۱ ماه پیش"}, {"id": 7, "name": "شربت وانیل", "category": "افزودنی", "purchase_unit": "بطری (۷۵۰ میلیلیتری)", "usage_unit": "میلیلیتر", "conversion_factor": 750, "current_stock": 750, "avg_cost": 240, "last_price": 180000, "last_price_date": "۲ هفته پیش"}, {"id": 8, "name": "تخممرغ", "category": "بار", "purchase_unit": "شانه (۳۰ عددی)", "usage_unit": "عدد", "conversion_factor": 30, "current_stock": 30, "avg_cost": 7000, "last_price": 210000, "last_price_date": "۴ روز پیش"}]</script>
 <script>
 (function(){
 "use strict";
@@ -828,59 +731,9 @@ function toJalali(gy, gm, gd){
   return [jy,jm,jd];
 }
 var jMonths=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
-function jalaliLabel(dateObj){ var j=toJalali(dateObj.getFullYear(), dateObj.getMonth()+1, dateObj.getDate()); return j[2]+' '+jMonths[j[1]-1]+' '+j[0]; }
-function hhmm(dateObj){ return String(dateObj.getHours()).padStart(2,'0')+':'+String(dateObj.getMinutes()).padStart(2,'0'); }
-function hhmmss(dateObj){ return String(dateObj.getHours()).padStart(2,'0')+':'+String(dateObj.getMinutes()).padStart(2,'0')+':'+String(dateObj.getSeconds()).padStart(2,'0'); }
-
-document.getElementById('purchaseDate').value = jalaliLabel(new Date());
-document.getElementById('purchaseTime').value = hhmm(new Date());
-
-/* quick date chips */
 (function(){
-  var wrap=document.getElementById('dateChips');
-  [['امروز',0],['دیروز',1],['پریروز',2]].forEach(function(pair){
-    var b=document.createElement('button'); b.textContent=pair[0];
-    b.onclick=function(){
-      var d=new Date(); d.setDate(d.getDate()-pair[1]);
-      document.getElementById('purchaseDate').value=jalaliLabel(d);
-      logEvent('edit', 'تاریخ خرید روی «'+pair[0]+'» تنظیم شد');
-      scheduleDraftSave();
-    };
-    wrap.appendChild(b);
-  });
-})();
-
-/* quick time popover */
-(function(){
-  var pop=document.getElementById('clockPop');
-  var presets=[
-    {lbl:'الان', fn:function(){ return new Date(); }},
-    {lbl:'۱۵ دقیقه پیش', fn:function(){ var d=new Date(); d.setMinutes(d.getMinutes()-15); return d; }},
-    {lbl:'۳۰ دقیقه پیش', fn:function(){ var d=new Date(); d.setMinutes(d.getMinutes()-30); return d; }},
-    {lbl:'۱ ساعت پیش', fn:function(){ var d=new Date(); d.setHours(d.getHours()-1); return d; }},
-    {lbl:'۲ ساعت پیش', fn:function(){ var d=new Date(); d.setHours(d.getHours()-2); return d; }},
-  ];
-  var fixed=[
-    {lbl:'صبح (۰۹:۰۰)', hhmm:'09:00'},
-    {lbl:'ظهر (۱۳:۰۰)', hhmm:'13:00'},
-    {lbl:'عصر (۱۸:۰۰)', hhmm:'18:00'},
-  ];
-  var title1=document.createElement('div'); title1.className='row-title'; title1.textContent='نسبت به اکنون'; pop.appendChild(title1);
-  presets.forEach(function(p){
-    var b=document.createElement('button'); b.textContent=p.lbl;
-    b.onclick=function(){ document.getElementById('purchaseTime').value=hhmm(p.fn()); pop.classList.remove('show'); logEvent('edit','زمان خرید روی «'+p.lbl+'» تنظیم شد'); scheduleDraftSave(); };
-    pop.appendChild(b);
-  });
-  pop.appendChild(document.createElement('hr'));
-  var title2=document.createElement('div'); title2.className='row-title'; title2.textContent='زمانهای ثابت'; pop.appendChild(title2);
-  fixed.forEach(function(p){
-    var b=document.createElement('button'); b.textContent=p.lbl;
-    b.onclick=function(){ document.getElementById('purchaseTime').value=p.hhmm; pop.classList.remove('show'); logEvent('edit','زمان خرید روی «'+p.lbl+'» تنظیم شد'); scheduleDraftSave(); };
-    pop.appendChild(b);
-  });
-  document.getElementById('clockToggle').onclick=function(e){ e.stopPropagation(); pop.classList.toggle('show'); };
-  document.addEventListener('click', function(e){ if(!e.target.closest('.hd-field.time')) pop.classList.remove('show'); });
-  document.getElementById('purchaseTime').addEventListener('input', scheduleDraftSave);
+  var now=new Date(); var j=toJalali(now.getFullYear(), now.getMonth()+1, now.getDate());
+  document.getElementById('purchaseDate').value = j[2]+' '+jMonths[j[1]-1]+' '+j[0];
 })();
 
 /* ---------------- storage ---------------- */
@@ -889,7 +742,7 @@ function storeGet(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v)
 function storeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ memStore[k]=v; } }
 function storeClear(k){ try{ localStorage.removeItem(k); }catch(e){ delete memStore[k]; } }
 
-/* ---------------- numbers ---------------- */
+/* ---------------- state ---------------- */
 var ITEMS = JSON.parse(document.getElementById('seedData').textContent);
 var fmt = function(n){ return Math.round(n||0).toLocaleString('fa-IR'); };
 function toast(msg){
@@ -897,52 +750,13 @@ function toast(msg){
   clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove('show');}, 2400);
 }
 
-/* ---------------- event log (audit trail) ---------------- */
-var eventLog = storeGet('purchase_events_v1') || [];
-function logEvent(type, text){
-  eventLog.unshift({ type:type, text:text, time: hhmmss(new Date()), date: jalaliLabel(new Date()) });
-  if(eventLog.length>300) eventLog = eventLog.slice(0,300);
-  storeSet('purchase_events_v1', eventLog);
-  renderEventsBadge();
-}
-function renderEventsBadge(){
-  var btn=document.getElementById('eventsBtnBadge');
-  if(btn) btn.textContent = eventLog.length>99?'99+':String(eventLog.length);
-}
-function renderEventsList(){
-  var list=document.getElementById('eventsList');
-  if(eventLog.length===0){ list.innerHTML='<div class="ev-empty">هنوز رویدادی ثبت نشده</div>'; return; }
-  list.innerHTML = eventLog.map(function(ev){
-    return '<div class="ev-row"><div class="ev-dot '+ev.type+'"></div><div><div class="ev-txt">'+ev.text+'</div><div class="ev-time">'+ev.date+' — '+ev.time+'</div></div></div>';
-  }).join('');
-}
-document.getElementById('eventsClose').onclick=function(){ document.getElementById('eventsOverlay').classList.remove('show'); };
-document.getElementById('eventsOverlay').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
-
-/* ---------------- ledger (persisted purchase history) ---------------- */
-var ledgerHistory = storeGet('purchase_ledger_v2') || [];
-function renderLedgerBar(){
-  var bar=document.getElementById('ledgerBar');
-  var totalAll=0, paidAll=0, creditAll=0;
-  ledgerHistory.forEach(function(p){ totalAll+=p.total; paidAll+=p.paidNow; creditAll+=p.credit; });
-  bar.innerHTML =
-    '<div class="stat"><div class="lbl">جمع خریدها</div><div class="val">'+fmt(totalAll)+' تومان</div></div>'+
-    '<div class="stat paid"><div class="lbl">پرداختشده</div><div class="val">'+fmt(paidAll)+' تومان</div></div>'+
-    '<div class="stat debt"><div class="lbl">بدهی به تأمینکنندگان</div><div class="val">'+fmt(creditAll)+' تومان</div></div>'+
-    '<div class="spacer"></div>'+
-    '<button class="evt-btn" id="eventsBtn">رویدادها <span class="badge" id="eventsBtnBadge">'+eventLog.length+'</span></button>';
-  document.getElementById('eventsBtn').onclick=function(){ renderEventsList(); document.getElementById('eventsOverlay').classList.add('show'); };
-}
-
-/* ---------------- app state ---------------- */
 var paymentMethod='cash';
 var cashReceived=0;
 var dueDate='';
-var mixedPaidNow=0;
 var rowSeq=0;
 function emptyRow(){
   rowSeq++;
-  return { rid: rowSeq, itemId:null, itemName:'', qty:'', unit:'purchase', price:'', margin:'', total:0 };
+  return { rid: rowSeq, itemId:null, itemName:'', qty:'', unit:'purchase', price:'', total:0 };
 }
 var rows=[emptyRow()];
 
@@ -955,54 +769,48 @@ var LAST_PURCHASE_TEMPLATE=[
 
 function findItemByName(name){ return ITEMS.find(function(it){ return it.name===name; }); }
 function findItemById(id){ return ITEMS.find(function(it){ return it.id===id; }); }
-function unitLabel(item, which){ if(!item) return ''; return which==='purchase' ? item.purchase_unit : item.usage_unit; }
-function priceForUnit(item, which){ if(!item) return 0; return which==='purchase' ? item.last_price : Math.round(item.last_price/item.conversion_factor); }
-function usageDelta(item, qty, which){ if(!item || !qty) return 0; return which==='purchase' ? qty*item.conversion_factor : qty; }
+
+function unitLabel(item, which){
+  if(!item) return '';
+  return which==='purchase' ? item.purchase_unit : item.usage_unit;
+}
+function priceForUnit(item, which){
+  if(!item) return 0;
+  return which==='purchase' ? item.last_price : Math.round(item.last_price/item.conversion_factor);
+}
+function usageDelta(item, qty, which){
+  if(!item || !qty) return 0;
+  return which==='purchase' ? qty*item.conversion_factor : qty;
+}
 
 /* ---------------- draft autosave ---------------- */
 var draftTimer=null;
 function scheduleDraftSave(){
   clearTimeout(draftTimer);
   draftTimer=setTimeout(function(){
-    storeSet('purchase_draft_v2', { rows:rows, paymentMethod:paymentMethod, cashReceived:cashReceived, dueDate:dueDate, mixedPaidNow:mixedPaidNow,
-      date:document.getElementById('purchaseDate').value, time:document.getElementById('purchaseTime').value, supplier:document.getElementById('supplierSelect').value });
+    storeSet('purchase_draft_v1', { rows:rows, paymentMethod:paymentMethod, cashReceived:cashReceived, dueDate:dueDate,
+      date:document.getElementById('purchaseDate').value, supplier:document.getElementById('supplierSelect').value });
     var dn=document.getElementById('draftLabel'); dn.textContent='پیشنویس ذخیره شد';
   }, 700);
 }
 (function restoreDraft(){
-  var d=storeGet('purchase_draft_v2');
+  var d=storeGet('purchase_draft_v1');
   if(d && d.rows && d.rows.some(function(r){return r.itemId;})){
-    rows=d.rows; paymentMethod=d.paymentMethod||'cash'; cashReceived=d.cashReceived||0; dueDate=d.dueDate||''; mixedPaidNow=d.mixedPaidNow||0;
+    rows=d.rows; paymentMethod=d.paymentMethod||'cash'; cashReceived=d.cashReceived||0; dueDate=d.dueDate||'';
     if(d.date) document.getElementById('purchaseDate').value=d.date;
-    if(d.time) document.getElementById('purchaseTime').value=d.time;
     if(d.supplier) document.getElementById('supplierSelect').value=d.supplier;
     toast('پیشنویس قبلی بازیابی شد');
   }
 })();
 
 /* ===================== RENDER ROWS ===================== */
-function priceChangeWarning(item, newPricePerPurchaseUnit){
-  if(!item || !item.history || item.history.length===0) return '';
-  var lastCost = item.history[item.history.length-1].price;
-  if(!lastCost || !newPricePerPurchaseUnit) return '';
-  var ratio = newPricePerPurchaseUnit/lastCost;
-  if(ratio>=9 || ratio<=0.11) return 'مطمئنی؟ این قیمت خیلی با قبل فرق دارد — احتمال خطای تایپی';
-  var pctChange = ((newPricePerPurchaseUnit-lastCost)/lastCost)*100;
-  if(Math.abs(pctChange)>=5) return (pctChange>0?'+':'')+Math.round(pctChange)+'٪ نسبت به خرید قبل ('+fmt(lastCost)+')';
-  return '';
-}
-function historyTrail(item){
-  if(!item || !item.history || item.history.length===0) return '';
-  var tail=item.history.slice(-3).map(function(h){ return fmt(h.price); });
-  return tail.join(' ← ');
-}
-
+var openSuggestFor=null;
 function renderRows(){
   var tbody=document.getElementById('rowsBody'); tbody.innerHTML='';
   rows.forEach(function(row, idx){
     var item=row.itemId?findItemById(row.itemId):null;
-
     var tr=document.createElement('tr'); tr.dataset.rid=row.rid;
+    var qtyUnitLabel = item ? unitLabel(item, row.unit) : '';
 
     var td0=document.createElement('td'); td0.textContent=(idx+1); tr.appendChild(td0);
 
@@ -1014,9 +822,7 @@ function renderRows(){
     tdItem.appendChild(itemInput);
     if(item){
       var hint=document.createElement('div'); hint.className='item-hint';
-      var trail=historyTrail(item);
-      hint.innerHTML='موجودی: '+fmt(item.current_stock)+' '+item.usage_unit+' — میانگین هزینه: '+fmt(item.avg_cost)+' تومان/'+item.usage_unit +
-        (trail?'<br><span class="trail">تاریخچه قیمت: '+trail+'</span>':'');
+      hint.textContent='آخرین قیمت: '+fmt(item.last_price)+' تومان / '+item.purchase_unit+' ('+item.last_price_date+') — موجودی: '+fmt(item.current_stock)+' '+item.usage_unit;
       tdItem.appendChild(hint);
     }
     tr.appendChild(tdItem);
@@ -1047,44 +853,21 @@ function renderRows(){
 
     var tdPrice=document.createElement('td'); tdPrice.className='num cell-price';
     var priceInput=document.createElement('input'); priceInput.type='text'; priceInput.placeholder='قیمت'; priceInput.value=row.price;
-    priceInput.addEventListener('input', function(){ row.price=priceInput.value.replace(/[^0-9.]/g,''); priceInput.value=row.price; recalcRow(row); renderTotals(); renderRowWarning(row, tdPrice); scheduleDraftSave(); });
+    priceInput.addEventListener('input', function(){ row.price=priceInput.value.replace(/[^0-9.]/g,''); priceInput.value=row.price; recalcRow(row); renderTotals(); scheduleDraftSave(); });
     priceInput.addEventListener('keydown', function(e){ handleRowKeydown(e, row, 'price'); });
     tdPrice.appendChild(priceInput);
-    if(item) { var pl=document.createElement('div'); pl.className='item-hint'; pl.textContent='به ازای هر '+unitLabel(item,row.unit); tdPrice.appendChild(pl); }
-    var warnHolder=document.createElement('div'); warnHolder.className='warn-holder'; tdPrice.appendChild(warnHolder);
+    if(item) { var pl=document.createElement('div'); pl.className='item-hint'; pl.textContent='به ازای هر '+qtyUnitLabel; tdPrice.appendChild(pl); }
     tr.appendChild(tdPrice);
-    renderRowWarning(row, tdPrice);
-
-    var tdMargin=document.createElement('td'); tdMargin.className='num cell-margin';
-    var marginInput=document.createElement('input'); marginInput.type='text'; marginInput.placeholder='اختیاری'; marginInput.value=row.margin;
-    marginInput.addEventListener('input', function(){ row.margin=marginInput.value.replace(/[^0-9.]/g,''); marginInput.value=row.margin; scheduleDraftSave(); });
-    marginInput.addEventListener('keydown', function(e){ handleRowKeydown(e, row, 'margin'); });
-    tdMargin.appendChild(marginInput);
-    tr.appendChild(tdMargin);
 
     var tdTotal=document.createElement('td'); tdTotal.className='num cell-total'; tdTotal.textContent=fmt(row.total); tr.appendChild(tdTotal);
 
     var tdDel=document.createElement('td'); tdDel.className='cell-del';
     var delBtn=document.createElement('button'); delBtn.textContent='✕'; delBtn.tabIndex=-1;
-    delBtn.onclick=function(){
-      var removedName=row.itemName;
-      if(rows.length>1){ rows.splice(rows.indexOf(row),1); } else { rows=[emptyRow()]; }
-      if(removedName) logEvent('del', 'ردیف «'+removedName+'» حذف شد');
-      renderRows(); renderTotals(); scheduleDraftSave();
-    };
+    delBtn.onclick=function(){ if(rows.length>1){ rows.splice(rows.indexOf(row),1); } else { rows=[emptyRow()]; } renderRows(); renderTotals(); scheduleDraftSave(); };
     tdDel.appendChild(delBtn); tr.appendChild(tdDel);
 
     tbody.appendChild(tr);
   });
-}
-function renderRowWarning(row, tdPrice){
-  var holder=tdPrice.querySelector('.warn-holder'); if(!holder) return;
-  holder.innerHTML='';
-  var item=row.itemId?findItemById(row.itemId):null;
-  if(!item || !row.price) return;
-  var pricePerPurchase = row.unit==='purchase' ? parseFloat(row.price) : parseFloat(row.price)*item.conversion_factor;
-  var msg=priceChangeWarning(item, pricePerPurchase);
-  if(msg){ var w=document.createElement('div'); w.className='price-warn'; w.textContent=msg; holder.appendChild(w); }
 }
 
 function recalcRow(row){
@@ -1117,7 +900,6 @@ function renderSuggest(row, inputEl, containerTd){
 function selectItem(row, item){
   row.itemId=item.id; row.itemName=item.name; row.unit='purchase';
   row.qty = row.qty || '1'; row.price=priceForUnit(item,'purchase'); recalcRow(row);
-  logEvent('add', 'کالای «'+item.name+'» به ردیف خرید اضافه شد');
   renderRows(); renderTotals(); scheduleDraftSave();
   var tr=document.querySelector('tr[data-rid="'+row.rid+'"]'); if(tr){ var qi=tr.querySelector('.cell-qty input'); if(qi){ qi.focus(); qi.select(); } }
 }
@@ -1138,9 +920,8 @@ function openNewItemForm(row, containerTd, name){
     var conv=parseFloat(form.querySelector('#niConv').value)||1;
     var price=parseFloat(form.querySelector('#niPrice').value)||0;
     var newItem={ id:(Math.max.apply(null, ITEMS.map(function(i){return i.id;}))||0)+1, name:name, category:cat,
-      purchase_unit:pu, usage_unit:uu, conversion_factor:conv, current_stock:0, avg_cost:0, last_price:price, last_price_date:'—', sale_price:0, history:[] };
+      purchase_unit:pu, usage_unit:uu, conversion_factor:conv, current_stock:0, avg_cost:0, last_price:price, last_price_date:'—' };
     ITEMS.push(newItem);
-    logEvent('add', 'کالای جدید «'+name+'» به انبار اضافه شد');
     selectItem(row, newItem);
     toast('آیتم جدید به انبار اضافه شد');
   };
@@ -1153,7 +934,7 @@ function handleRowKeydown(e, row, field){
   if(e.key==='Enter'){
     e.preventDefault();
     var idx=rows.indexOf(row);
-    if(field==='price' || field==='qty' || field==='margin'){
+    if(field==='price' || field==='qty'){
       if(idx===rows.length-1){
         rows.push(emptyRow()); renderRows();
         var newTr=document.querySelector('tr:last-child'); if(newTr){ var fi=newTr.querySelector('.cell-item input'); if(fi) fi.focus(); }
@@ -1180,45 +961,25 @@ document.getElementById('copyLastBtn').addEventListener('click', function(){
   });
   rows.push(emptyRow());
   renderRows(); renderTotals(); scheduleDraftSave();
-  logEvent('add', 'ردیفهای خرید قبلی کپی شد ('+LAST_PURCHASE_TEMPLATE.length+' قلم)');
   toast('ردیفهای خرید قبلی بازیابی شد — مقادیر را بررسی کنید');
-});
-document.getElementById('globalMarginBtn').addEventListener('click', function(){
-  var val=document.getElementById('globalMarginInput').value.replace(/[^0-9.]/g,'');
-  if(!val){ toast('درصد سود را وارد کنید'); return; }
-  var count=0;
-  rows.forEach(function(r){ if(r.itemId){ r.margin=val; count++; } });
-  renderRows();
-  logEvent('edit', 'سود '+val+'٪ به همه ردیفها ('+count+' قلم) اعمال شد');
-  toast('سود '+val+'٪ به '+count+' ردیف اعمال شد');
 });
 
 /* ---------------- payment ---------------- */
 document.getElementById('payPills').addEventListener('click', function(e){
   var b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#payPills button').forEach(function(x){x.classList.remove('active');});
-  b.classList.add('active'); paymentMethod=b.dataset.m;
-  logEvent('edit', 'روش پرداخت روی «'+payLabel(paymentMethod)+'» تنظیم شد');
-  renderTotals(); scheduleDraftSave();
+  b.classList.add('active'); paymentMethod=b.dataset.m; renderFtCash(); scheduleDraftSave();
 });
-function payLabel(m){ return {cash:'نقدی',card:'کارتی',cheque:'چک',credit:'نسیه',mixed:'ترکیبی'}[m]||m; }
 
 /* ---------------- totals ---------------- */
 function grandTotal(){ return rows.reduce(function(s,r){ return s+(r.total||0); }, 0); }
-function splitForMethod(total){
-  if(paymentMethod==='credit') return { paidNow:0, credit:total };
-  if(paymentMethod==='mixed'){ var pn=Math.min(Math.max(mixedPaidNow,0), total); return { paidNow:pn, credit:total-pn }; }
-  return { paidNow:total, credit:0 };
-}
 function renderTotals(){
   var total=grandTotal();
-  var split=splitForMethod(total);
   var el=document.getElementById('ftTotals');
   var count=rows.filter(function(r){return r.itemId;}).length;
   el.innerHTML =
     '<div class="row"><span>تعداد ردیف</span><span>'+count+'</span></div>'+
-    '<div class="row grand"><span>جمع کل</span><span>'+fmt(total)+' تومان</span></div>'+
-    '<div class="ft-split"><span class="chip cash">نقدی: '+fmt(split.paidNow)+'</span><span class="chip credit">نسیه: '+fmt(split.credit)+'</span></div>';
+    '<div class="row grand"><span>جمع کل</span><span>'+fmt(total)+' تومان</span></div>';
   renderFtCash();
 }
 function renderFtCash(){
@@ -1238,14 +999,6 @@ function renderFtCash(){
   } else if(paymentMethod==='credit'){
     el.innerHTML = '<div class="ft-due"><label>سررسید</label><input id="dueDateInput" placeholder="مثلاً ۱۵ دی" value="'+dueDate+'"></div><div class="change neg">کل مبلغ به بدهی تأمینکننده اضافه میشود</div>';
     document.getElementById('dueDateInput').oninput=function(){ dueDate=this.value; scheduleDraftSave(); };
-  } else if(paymentMethod==='mixed'){
-    el.innerHTML =
-      '<div class="amt-row"><label style="font-size:11.5px;color:var(--page-ink-faint);font-weight:700;">پرداختشده الان</label><input id="mixedInput" value="'+(mixedPaidNow||'')+'"></div>'+
-      '<div class="change neg" id="mixedCreditLabel"></div>'+
-      '<div class="ft-due" style="margin-top:4px;"><label>سررسید باقیمانده</label><input id="dueDateInput2" placeholder="مثلاً ۱۵ دی" value="'+dueDate+'"></div>';
-    document.getElementById('mixedInput').oninput=function(){ mixedPaidNow=parseFloat(this.value.replace(/[^0-9.]/g,''))||0; renderTotals(); scheduleDraftSave(); };
-    document.getElementById('dueDateInput2').oninput=function(){ dueDate=this.value; scheduleDraftSave(); };
-    var lbl=document.getElementById('mixedCreditLabel'); if(lbl) lbl.textContent='نسیه باقیمانده: '+fmt(Math.max(total-mixedPaidNow,0))+' تومان';
   } else {
     el.innerHTML = '<div class="change pos">پرداخت کامل — '+fmt(total)+' تومان</div>';
   }
@@ -1256,61 +1009,32 @@ document.getElementById('saveBtn').addEventListener('click', doSave);
 function doSave(){
   var valid = rows.filter(function(r){ return r.itemId && parseFloat(r.qty)>0; });
   if(valid.length===0){ toast('حداقل یک ردیف معتبر وارد کنید'); return; }
-  var total=grandTotal();
-  var split=splitForMethod(total);
-  var dateLabel=document.getElementById('purchaseDate').value;
-  var timeLabel=document.getElementById('purchaseTime').value;
-  var supplier=document.getElementById('supplierSelect').value;
   var results=[];
   valid.forEach(function(r){
     var item=findItemById(r.itemId);
     var qty=parseFloat(r.qty)||0, price=parseFloat(r.price)||0;
     var delta=usageDelta(item, qty, r.unit);
     var costPerUsage = r.unit==='purchase' ? price/item.conversion_factor : price;
-    var pricePerPurchaseUnit = r.unit==='purchase' ? price : price*item.conversion_factor;
     var oldStock=item.current_stock, oldAvg=item.avg_cost;
     var newStock=oldStock+delta;
     var newAvg = newStock>0 ? ((oldStock*oldAvg)+(delta*costPerUsage))/newStock : costPerUsage;
     item.current_stock=newStock; item.avg_cost=Math.round(newAvg);
-    item.last_price = pricePerPurchaseUnit;
+    item.last_price = r.unit==='purchase' ? price : Math.round(price*item.conversion_factor);
     item.last_price_date='همین الان';
-    item.history = item.history||[]; item.history.push({ d:dateLabel, t:timeLabel, price:pricePerPurchaseUnit });
-
-    var marginApplied=null, oldSale=item.sale_price;
-    var marginVal=parseFloat(r.margin);
-    if(marginVal>0){
-      var newSale = Math.round(item.avg_cost*(1+marginVal/100));
-      item.sale_price = newSale; marginApplied={pct:marginVal, oldSale:oldSale, newSale:newSale};
-    }
-    results.push({ name:item.name, delta:delta, unit:item.usage_unit, newStock:newStock, newAvg:item.avg_cost, margin:marginApplied });
+    results.push({ name:item.name, delta:delta, unit:item.usage_unit, newStock:newStock, newAvg:item.avg_cost });
   });
-
-  ledgerHistory.unshift({ id:Date.now(), dateLabel:dateLabel, timeLabel:timeLabel, supplier:supplier, itemCount:valid.length,
-    total:total, paidNow:split.paidNow, credit:split.credit, method:paymentMethod });
-  storeSet('purchase_ledger_v2', ledgerHistory);
-  logEvent('save', 'خرید ثبت شد: '+valid.length+' قلم — '+fmt(total)+' تومان ('+payLabel(paymentMethod)+')');
-
-  showResult(results, total, split);
-  rows=[emptyRow()]; cashReceived=0; dueDate=''; mixedPaidNow=0; storeClear('purchase_draft_v2');
-  renderRows(); renderTotals(); renderLedgerBar(); renderOrdersTable();
+  showResult(results, grandTotal());
+  rows=[emptyRow()]; cashReceived=0; dueDate=''; storeClear('purchase_draft_v1');
+  renderRows(); renderTotals();
 }
-function showResult(results, total, split){
+function showResult(results, total){
   var box=document.getElementById('resultBox');
   var lines = results.map(function(r){
-    var marginNote = r.margin ?
-      ('<div class="margin-note">سود '+r.margin.pct+'٪ اعمال شد — قیمت فروش: '+fmt(r.margin.oldSale)+' ← '+fmt(r.margin.newSale)+'</div>') :
-      ('<div class="margin-note none">سود اعمال نشد — قیمت فروش بدون تغییر</div>');
-    return '<div class="result-line"><div class="top"><div class="nm">'+r.name+'</div><div class="delta">+'+fmt(r.delta)+' '+r.unit+'</div></div>'+
-      '<div class="meta">موجودی جدید: '+fmt(r.newStock)+' '+r.unit+' — میانگین هزینه: '+fmt(r.newAvg)+' تومان/'+r.unit+'</div>'+marginNote+'</div>';
+    return '<div class="result-line"><div><div class="nm">'+r.name+'</div><div class="meta">موجودی جدید: '+fmt(r.newStock)+' '+r.unit+' — میانگین هزینه: '+fmt(r.newAvg)+' تومان/'+r.unit+'</div></div><div class="delta">+'+fmt(r.delta)+' '+r.unit+'</div></div>';
   }).join('');
   box.innerHTML =
     '<div class="result-head"><h3>خرید ثبت شد</h3><span class="ok">✓ موجودی بهروز شد</span></div>'+
-    '<div class="result-body">'+lines+
-      '<div class="result-line" style="border-top:1.5px solid var(--page-border-strong); margin-top:4px;">'+
-        '<div class="top"><div class="nm">جمع خرید</div><div class="nm">'+fmt(total)+' تومان</div></div>'+
-        '<div class="ft-split" style="margin-top:6px;"><span class="chip cash">نقدی: '+fmt(split.paidNow)+'</span><span class="chip credit">نسیه: '+fmt(split.credit)+'</span></div>'+
-      '</div>'+
-    '</div>'+
+    '<div class="result-body">'+lines+'<div class="result-line" style="border-top:1.5px solid var(--page-border-strong); margin-top:4px;"><div class="nm">جمع خرید</div><div class="nm">'+fmt(total)+' تومان</div></div></div>'+
     '<div class="result-foot"><button id="resultClose">خرید بعدی</button></div>';
   document.getElementById('resultClose').onclick=function(){ document.getElementById('resultOverlay').classList.remove('show'); };
   document.getElementById('resultOverlay').classList.add('show');
@@ -1318,32 +1042,13 @@ function showResult(results, total, split){
 }
 document.getElementById('resultOverlay').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
 
-/* ---------------- orders history table ---------------- */
-function renderOrdersTable(){
-  var section=document.getElementById('ordersSection');
-  var tbl=document.getElementById('ordersTable');
-  if(ledgerHistory.length===0){ section.classList.remove('show'); return; }
-  section.classList.add('show');
-  var rowsHtml = ledgerHistory.slice(0,30).map(function(p){
-    var settled = p.credit<=0;
-    return '<tr><td>'+p.dateLabel+' — '+p.timeLabel+'</td><td>'+p.supplier+'</td><td class="num">'+p.itemCount+'</td>'+
-      '<td class="num">'+fmt(p.total)+'</td><td class="num">'+fmt(p.paidNow)+'</td><td class="num">'+fmt(p.credit)+'</td>'+
-      '<td><span class="tag-status '+(settled?'settled':'owed')+'">'+(settled?'تسویه':'بدهی')+'</span></td></tr>';
-  }).join('');
-  tbl.innerHTML =
-    '<thead><tr><th>تاریخ — ساعت</th><th>تأمینکننده</th><th class="num">اقلام</th><th class="num">جمع</th><th class="num">نقدی</th><th class="num">نسیه</th><th>وضعیت</th></tr></thead>'+
-    '<tbody>'+rowsHtml+'</tbody>';
-}
-
 /* ---------------- global shortcuts ---------------- */
 document.addEventListener('keydown', function(e){
   if(e.ctrlKey && e.key==='Enter'){ e.preventDefault(); doSave(); }
 });
 
-renderLedgerBar();
 renderRows();
 renderTotals();
-renderOrdersTable();
 })();
 </script>
 
