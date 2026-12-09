@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0.0px !important;
+  --safe-bottom: 0.0px !important;
+  --safe-left: 0.0px !important;
+  --safe-right: 0.0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت خرید — بهروزرسانی موجودی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style nonce="o3eLD/QsbVdcmk8eIYxSuQ==">
+:root{
+  --page-bg:#FFFFFF; --page-ink:#1A1816; --page-ink-soft:#6B6762; --page-ink-faint:#A7A19A;
+  --page-border:#E7E3DC; --page-border-strong:#D4CEC3;
+  --page-accent:#2F2A25; --page-accent-soft:#F2EFE9;
+  --page-amber:#9A6B1E; --page-amber-bg:#FBF3E4;
+  --page-green:#2E6E46; --page-green-bg:#EAF4EE;
+  --page-red:#A23B2E; --page-red-bg:#FCECE8;
+  --radius:8px; --radius-sm:5px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  background:var(--page-bg); color:var(--page-ink);
+  font-family:'Vazirmatn', -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  direction:rtl; font-size:14px; overflow:hidden;
+}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select{font-family:inherit; border:1px solid var(--page-border-strong); border-radius:var(--radius-sm); padding:7px 9px; font-size:13.5px; background:#fff; color:var(--page-ink);}
+input:focus,select:focus{outline:none; border-color:var(--page-accent);}
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-thumb{background:var(--page-border-strong); border-radius:4px;}
+
+#app{display:flex; flex-direction:column; height:100vh;}
+
+/* ---------- HEADER ---------- */
+.hd{
+  display:flex; align-items:center; gap:18px; padding:14px 22px; border-bottom:1px solid var(--page-border); flex-wrap:wrap;
+}
+.hd h1{font-size:16px; font-weight:800; margin:0; letter-spacing:-.2px;}
+.hd .sub{font-size:11.5px; color:var(--page-ink-faint); margin-top:1px;}
+.hd-field{display:flex; align-items:center; gap:6px;}
+.hd-field label{font-size:11.5px; color:var(--page-ink-faint); font-weight:700; white-space:nowrap;}
+.hd-field input, .hd-field select{min-width:120px;}
+.pay-pills{display:flex; gap:4px; background:var(--page-accent-soft); border-radius:999px; padding:3px;}
+.pay-pills button{padding:6px 13px; border-radius:999px; font-size:12px; font-weight:700; color:var(--page-ink-soft);}
+.pay-pills button.active{background:var(--page-accent); color:#fff;}
+.hd .spacer{flex:1;}
+.draft-note{font-size:11px; color:var(--page-ink-faint); display:flex; align-items:center; gap:5px;}
+.draft-note .dot{width:6px; height:6px; border-radius:50%; background:var(--page-green);}
+
+/* ---------- TOOLBAR ---------- */
+.toolbar{display:flex; align-items:center; gap:8px; padding:10px 22px; border-bottom:1px solid var(--page-border);}
+.toolbar .hint{font-size:11.5px; color:var(--page-ink-faint); margin-right:auto;}
+.btn-ghost{font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:7px; border:1px solid var(--page-border-strong); background:#fff; color:var(--page-ink);}
+.btn-ghost:hover{background:var(--page-accent-soft);}
+
+/* ---------- TABLE ---------- */
+.tbl-wrap{flex:1; overflow-y:auto; padding:0 22px;}
+table{width:100%; border-collapse:collapse;}
+thead th{
+  position:sticky; top:0; background:#fff; text-align:right; font-size:11.5px; color:var(--page-ink-faint);
+  font-weight:700; padding:10px 8px; border-bottom:1.5px solid var(--page-border-strong);
+}
+thead th.num, td.num{text-align:left;}
+tbody td{padding:7px 8px; border-bottom:1px solid var(--page-border); vertical-align:top;}
+tbody tr:hover{background:#FAFAF8;}
+.cell-item{position:relative; min-width:220px;}
+.cell-item input{width:100%;}
+.item-hint{font-size:10.5px; color:var(--page-ink-faint); margin-top:3px; padding-right:2px;}
+.suggest{
+  position:absolute; top:100%; right:0; left:0; background:#fff; border:1px solid var(--page-border-strong);
+  border-radius:var(--radius-sm); box-shadow:0 8px 20px rgba(26,24,22,.12); z-index:40; max-height:240px; overflow-y:auto;
+}
+.suggest .opt{padding:9px 12px; font-size:13px; display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--page-border);}
+.suggest .opt:last-child{border-bottom:none;}
+.suggest .opt:hover, .suggest .opt.hl{background:var(--page-accent-soft);}
+.suggest .opt .nm{font-weight:600;}
+.suggest .opt .lp{font-size:11px; color:var(--page-ink-faint); white-space:nowrap;}
+.suggest .opt.newitem{color:var(--page-amber); font-weight:700;}
+.cell-qty{width:92px;}
+.cell-qty input{width:100%; text-align:left; direction:ltr;}
+.unit-toggle{display:flex; gap:3px; margin-top:4px;}
+.unit-toggle button{font-size:10.5px; padding:3px 7px; border-radius:5px; border:1px solid var(--page-border-strong); color:var(--page-ink-soft);}
+.unit-toggle button.active{background:var(--page-accent); color:#fff; border-color:var(--page-accent);}
+.cell-price{width:120px;}
+.cell-price input{width:100%; text-align:left; direction:ltr;}
+.cell-total{font-weight:700; white-space:nowrap; text-align:left; direction:ltr; min-width:100px;}
+.cell-del{width:32px; text-align:center;}
+.cell-del button{width:26px; height:26px; border-radius:6px; color:var(--page-ink-faint);}
+.cell-del button:hover{background:var(--page-red-bg); color:var(--page-red);}
+
+.newitem-form{display:none; gap:6px; flex-wrap:wrap; padding:8px; background:var(--page-accent-soft); border-radius:var(--radius-sm); margin-top:6px;}
+.newitem-form.show{display:flex;}
+.newitem-form input,.newitem-form select{font-size:12px; padding:5px 7px;}
+.newitem-form .w90{width:90px;}
+.newitem-form button{font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:6px; background:var(--page-accent); color:#fff;}
+
+/* ---------- FOOTER ---------- */
+.ft{border-top:1px solid var(--page-border); padding:14px 22px; display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap;}
+.ft-totals{display:flex; flex-direction:column; gap:2px; min-width:200px;}
+.ft-totals .row{display:flex; justify-content:space-between; font-size:12.5px; color:var(--page-ink-soft); gap:16px;}
+.ft-totals .grand{font-size:19px; font-weight:800; color:var(--page-ink); margin-top:4px;}
+.ft-cash{display:flex; flex-direction:column; gap:6px; flex:1; min-width:260px;}
+.ft-cash .amt-row{display:flex; gap:6px; align-items:center;}
+.ft-cash input{width:140px; text-align:left; direction:ltr; font-weight:700;}
+.ft-cash .quick{display:flex; gap:4px;}
+.ft-cash .quick button{font-size:11px; font-weight:700; padding:6px 9px; border-radius:6px; border:1px solid var(--page-border-strong); background:#fff;}
+.ft-cash .change{font-size:12.5px; font-weight:700;}
+.ft-cash .change.pos{color:var(--page-green);}
+.ft-cash .change.neg{color:var(--page-red);}
+.ft-due{display:flex; flex-direction:column; gap:4px;}
+.ft-due label{font-size:11.5px; color:var(--page-ink-faint); font-weight:700;}
+.ft-spacer{flex:1;}
+.save-btn{
+  background:var(--page-accent); color:#fff; font-weight:800; font-size:15px; padding:14px 34px; border-radius:10px;
+  transition:.12s; white-space:nowrap;
+}
+.save-btn:hover{background:#000;}
+.save-btn:disabled{background:var(--page-ink-faint); cursor:not-allowed;}
+
+/* ---------- RESULT / TOAST ---------- */
+.overlay{position:fixed; inset:0; background:rgba(26,24,22,.35); z-index:100; display:none; align-items:center; justify-content:center;}
+.overlay.show{display:flex;}
+.result-box{background:#fff; border-radius:14px; width:460px; max-width:92vw; max-height:84vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,.2);}
+.result-head{padding:18px 20px; border-bottom:1px solid var(--page-border); display:flex; justify-content:space-between; align-items:center;}
+.result-head h3{margin:0; font-size:16px; font-weight:800;}
+.result-head .ok{color:var(--page-green); font-size:13px; font-weight:700;}
+.result-body{padding:16px 20px;}
+.result-line{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--page-border); font-size:13px;}
+.result-line:last-child{border-bottom:none;}
+.result-line .nm{font-weight:700;}
+.result-line .delta{color:var(--page-green); font-weight:700;}
+.result-line .meta{font-size:11px; color:var(--page-ink-faint); margin-top:2px;}
+.result-foot{padding:14px 20px; border-top:1px solid var(--page-border);}
+.result-foot button{width:100%; background:var(--page-accent); color:#fff; font-weight:700; padding:11px; border-radius:8px; font-size:13.5px;}
+
+.toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--page-accent); color:#fff; padding:10px 20px; border-radius:999px; font-size:12.5px; font-weight:600; z-index:200; opacity:0; transition:.25s;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hd">
+    <div>
+      <h1>ثبت خرید</h1>
+      <div class="sub">فوکوس: فقط افزودن ردیف خرید و بهروزرسانی موجودی</div>
+    </div>
+    <div class="hd-field"><label>تاریخ</label><input id="purchaseDate" type="text"></div>
+    <div class="hd-field">
+      <label>تأمینکننده</label>
+      <select id="supplierSelect">
+        <option value="بازار" selected="">بازار</option>
+        <option value="تأمینکننده لبنیات">تأمینکننده لبنیات</option>
+        <option value="تأمینکننده قهوه">تأمینکننده قهوه</option>
+        <option value="دیجیکالا">دیجیکالا</option>
+        <option value="سایر">سایر</option>
+      </select>
+    </div>
+    <div class="pay-pills" id="payPills">
+      <button data-m="cash" class="active">نقدی</button>
+      <button data-m="card">کارتی</button>
+      <button data-m="cheque">چک</button>
+      <button data-m="credit">نسیه</button>
+      <button data-m="mixed">ترکیبی</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="draft-note" id="draftNote"><span class="dot"></span><span id="draftLabel">پیشنویس ذخیره شده</span></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-ghost" id="copyLastBtn">↻ کپی از خرید قبلی</button>
+    <button class="btn-ghost" id="addRowBtn">+ ردیف جدید</button>
+    <span class="hint">Enter: ردیف بعدی · Tab: جابهجایی فیلد · Ctrl+Enter: ذخیره</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 36px;">#</th>
+          <th>کالا</th>
+          <th class="num">مقدار و واحد</th>
+          <th class="num">قیمت واحد (تومان)</th>
+          <th class="num">جمع ردیف</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rowsBody"></tbody>
+    </table>
+  </div>
+
+  <div class="ft">
+    <div class="ft-totals" id="ftTotals"></div>
+    <div class="ft-cash" id="ftCash"></div>
+    <div class="ft-spacer"></div>
+    <button class="save-btn" id="saveBtn">ثبت و بهروزرسانی موجودی</button>
+  </div>
+</div>
+
+<div class="overlay" id="resultOverlay">
+  <div class="result-box" id="resultBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="seedData" type="application/json">[{"id": 1, "name": "شیر پرچرب کاله", "category": "لبنیات", "purchase_unit": "کارتن", "usage_unit": "لیتر", "conversion_factor": 12, "current_stock": 12, "avg_cost": 65000, "last_price": 780000, "last_price_date": "۲ هفته پیش"}, {"id": 2, "name": "دانه قهوه", "category": "قهوه", "purchase_unit": "کیلوگرم", "usage_unit": "گرم", "conversion_factor": 1000, "current_stock": 4000, "avg_cost": 820, "last_price": 820000, "last_price_date": "۱۰ روز پیش"}, {"id": 3, "name": "شکر", "category": "بار", "purchase_unit": "کیلوگرم", "usage_unit": "گرم", "conversion_factor": 1000, "current_stock": 8000, "avg_cost": 45, "last_price": 45000, "last_price_date": "۳ هفته پیش"}, {"id": 4, "name": "کروسان ساده", "category": "نانوایی", "purchase_unit": "بسته (۱۲ عددی)", "usage_unit": "عدد", "conversion_factor": 12, "current_stock": 24, "avg_cost": 16667, "last_price": 200000, "last_price_date": "۱ هفته پیش"}, {"id": 5, "name": "شیر بادام", "category": "لبنیات", "purchase_unit": "بطری (۱ لیتری)", "usage_unit": "میلیلیتر", "conversion_factor": 1000, "current_stock": 3000, "avg_cost": 95, "last_price": 95000, "last_price_date": "۵ روز پیش"}, {"id": 6, "name": "لیوان کاغذی بزرگ", "category": "بستهبندی", "purchase_unit": "کارتن (۵۰ عددی)", "usage_unit": "عدد", "conversion_factor": 50, "current_stock": 150, "avg_cost": 3000, "last_price": 150000, "last_price_date": "۱ ماه پیش"}, {"id": 7, "name": "شربت وانیل", "category": "افزودنی", "purchase_unit": "بطری (۷۵۰ میلیلیتری)", "usage_unit": "میلیلیتر", "conversion_factor": 750, "current_stock": 750, "avg_cost": 240, "last_price": 180000, "last_price_date": "۲ هفته پیش"}, {"id": 8, "name": "تخممرغ", "category": "بار", "purchase_unit": "شانه (۳۰ عددی)", "usage_unit": "عدد", "conversion_factor": 30, "current_stock": 30, "avg_cost": 7000, "last_price": 210000, "last_price_date": "۴ روز پیش"}]</script>
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Jalali date ---------------- */
+function toJalali(gy, gm, gd){
+  var g_d_m=[0,31,59,90,120,151,181,212,243,273,304,334];
+  var jy = (gy<=1600)?0:979; gy -= (gy<=1600)?621:1600;
+  var gy2 = (gm>2)?(gy+1):gy;
+  var days = (365*gy)+(parseInt((gy2+3)/4))-(parseInt((gy2+99)/100))+(parseInt((gy2+399)/400))-80+gd+g_d_m[gm-1];
+  jy += 33*parseInt(days/12053); days %= 12053;
+  jy += 4*parseInt(days/1461); days %= 1461;
+  jy += parseInt((days-1)/365); if(days>365) days=(days-1)%365;
+  var jm = (days<186)?1+parseInt(days/31):7+parseInt((days-186)/30);
+  var jd = 1+((days<186)?(days%31):((days-186)%30));
+  return [jy,jm,jd];
+}
+var jMonths=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+(function(){
+  var now=new Date(); var j=toJalali(now.getFullYear(), now.getMonth()+1, now.getDate());
+  document.getElementById('purchaseDate').value = j[2]+' '+jMonths[j[1]-1]+' '+j[0];
+})();
+
+/* ---------------- storage ---------------- */
+var memStore={};
+function storeGet(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return memStore[k]||null; } }
+function storeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ memStore[k]=v; } }
+function storeClear(k){ try{ localStorage.removeItem(k); }catch(e){ delete memStore[k]; } }
+
+/* ---------------- state ---------------- */
+var ITEMS = JSON.parse(document.getElementById('seedData').textContent);
+var fmt = function(n){ return Math.round(n||0).toLocaleString('fa-IR'); };
+function toast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove('show');}, 2400);
+}
+
+var paymentMethod='cash';
+var cashReceived=0;
+var dueDate='';
+var rowSeq=0;
+function emptyRow(){
+  rowSeq++;
+  return { rid: rowSeq, itemId:null, itemName:'', qty:'', unit:'purchase', price:'', total:0 };
+}
+var rows=[emptyRow()];
+
+var LAST_PURCHASE_TEMPLATE=[
+  {name:"شیر پرچرب کاله", qty:3, unit:"purchase"},
+  {name:"دانه قهوه", qty:2, unit:"purchase"},
+  {name:"شکر", qty:1, unit:"purchase"},
+  {name:"کروسان ساده", qty:5, unit:"purchase"},
+];
+
+function findItemByName(name){ return ITEMS.find(function(it){ return it.name===name; }); }
+function findItemById(id){ return ITEMS.find(function(it){ return it.id===id; }); }
+
+function unitLabel(item, which){
+  if(!item) return '';
+  return which==='purchase' ? item.purchase_unit : item.usage_unit;
+}
+function priceForUnit(item, which){
+  if(!item) return 0;
+  return which==='purchase' ? item.last_price : Math.round(item.last_price/item.conversion_factor);
+}
+function usageDelta(item, qty, which){
+  if(!item || !qty) return 0;
+  return which==='purchase' ? qty*item.conversion_factor : qty;
+}
+
+/* ---------------- draft autosave ---------------- */
+var draftTimer=null;
+function scheduleDraftSave(){
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(function(){
+    storeSet('purchase_draft_v1', { rows:rows, paymentMethod:paymentMethod, cashReceived:cashReceived, dueDate:dueDate,
+      date:document.getElementById('purchaseDate').value, supplier:document.getElementById('supplierSelect').value });
+    var dn=document.getElementById('draftLabel'); dn.textContent='پیشنویس ذخیره شد';
+  }, 700);
+}
+(function restoreDraft(){
+  var d=storeGet('purchase_draft_v1');
+  if(d && d.rows && d.rows.some(function(r){return r.itemId;})){
+    rows=d.rows; paymentMethod=d.paymentMethod||'cash'; cashReceived=d.cashReceived||0; dueDate=d.dueDate||'';
+    if(d.date) document.getElementById('purchaseDate').value=d.date;
+    if(d.supplier) document.getElementById('supplierSelect').value=d.supplier;
+    toast('پیشنویس قبلی بازیابی شد');
+  }
+})();
+
+/* ===================== RENDER ROWS ===================== */
+var openSuggestFor=null;
+function renderRows(){
+  var tbody=document.getElementById('rowsBody'); tbody.innerHTML='';
+  rows.forEach(function(row, idx){
+    var item=row.itemId?findItemById(row.itemId):null;
+    var tr=document.createElement('tr'); tr.dataset.rid=row.rid;
+    var qtyUnitLabel = item ? unitLabel(item, row.unit) : '';
+
+    var td0=document.createElement('td'); td0.textContent=(idx+1); tr.appendChild(td0);
+
+    var tdItem=document.createElement('td'); tdItem.className='cell-item';
+    var itemInput=document.createElement('input'); itemInput.type='text'; itemInput.placeholder='نام کالا…'; itemInput.value=row.itemName;
+    itemInput.addEventListener('input', function(){ row.itemName=itemInput.value; row.itemId=null; renderSuggest(row, itemInput, tdItem); scheduleDraftSave(); });
+    itemInput.addEventListener('focus', function(){ renderSuggest(row, itemInput, tdItem); });
+    itemInput.addEventListener('keydown', function(e){ handleRowKeydown(e, row, 'item'); });
+    tdItem.appendChild(itemInput);
+    if(item){
+      var hint=document.createElement('div'); hint.className='item-hint';
+      hint.textContent='آخرین قیمت: '+fmt(item.last_price)+' تومان / '+item.purchase_unit+' ('+item.last_price_date+') — موجودی: '+fmt(item.current_stock)+' '+item.usage_unit;
+      tdItem.appendChild(hint);
+    }
+    tr.appendChild(tdItem);
+
+    var tdQty=document.createElement('td'); tdQty.className='num';
+    var qtyWrap=document.createElement('div'); qtyWrap.className='cell-qty';
+    var qtyInput=document.createElement('input'); qtyInput.type='text'; qtyInput.placeholder='مقدار'; qtyInput.value=row.qty;
+    qtyInput.addEventListener('input', function(){ row.qty=qtyInput.value.replace(/[^0-9.]/g,''); qtyInput.value=row.qty; recalcRow(row); renderTotals(); scheduleDraftSave(); });
+    qtyInput.addEventListener('keydown', function(e){ handleRowKeydown(e, row, 'qty'); });
+    qtyWrap.appendChild(qtyInput);
+    if(item){
+      var toggle=document.createElement('div'); toggle.className='unit-toggle';
+      var bPurchase=document.createElement('button'); bPurchase.type='button'; bPurchase.tabIndex=-1;
+      bPurchase.textContent=item.purchase_unit; bPurchase.className=row.unit==='purchase'?'active':'';
+      bPurchase.onclick=function(){ row.unit='purchase'; row.price=priceForUnit(item,'purchase'); recalcRow(row); renderRows(); renderTotals(); scheduleDraftSave(); };
+      var bUsage=document.createElement('button'); bUsage.type='button'; bUsage.tabIndex=-1;
+      bUsage.textContent=item.usage_unit; bUsage.className=row.unit==='usage'?'active':'';
+      bUsage.onclick=function(){ row.unit='usage'; row.price=priceForUnit(item,'usage'); recalcRow(row); renderRows(); renderTotals(); scheduleDraftSave(); };
+      toggle.appendChild(bPurchase); toggle.appendChild(bUsage);
+      qtyWrap.appendChild(toggle);
+      if(row.qty && row.unit==='purchase'){
+        var conv=document.createElement('div'); conv.className='item-hint';
+        conv.textContent='= '+fmt(usageDelta(item,parseFloat(row.qty)||0,'purchase'))+' '+item.usage_unit;
+        qtyWrap.appendChild(conv);
+      }
+    }
+    tdQty.appendChild(qtyWrap); tr.appendChild(tdQty);
+
+    var tdPrice=document.createElement('td'); tdPrice.className='num cell-price';
+    var priceInput=document.createElement('input'); priceInput.type='text'; priceInput.placeholder='قیمت'; priceInput.value=row.price;
+    priceInput.addEventListener('input', function(){ row.price=priceInput.value.replace(/[^0-9.]/g,''); priceInput.value=row.price; recalcRow(row); renderTotals(); scheduleDraftSave(); });
+    priceInput.addEventListener('keydown', function(e){ handleRowKeydown(e, row, 'price'); });
+    tdPrice.appendChild(priceInput);
+    if(item) { var pl=document.createElement('div'); pl.className='item-hint'; pl.textContent='به ازای هر '+qtyUnitLabel; tdPrice.appendChild(pl); }
+    tr.appendChild(tdPrice);
+
+    var tdTotal=document.createElement('td'); tdTotal.className='num cell-total'; tdTotal.textContent=fmt(row.total); tr.appendChild(tdTotal);
+
+    var tdDel=document.createElement('td'); tdDel.className='cell-del';
+    var delBtn=document.createElement('button'); delBtn.textContent='✕'; delBtn.tabIndex=-1;
+    delBtn.onclick=function(){ if(rows.length>1){ rows.splice(rows.indexOf(row),1); } else { rows=[emptyRow()]; } renderRows(); renderTotals(); scheduleDraftSave(); };
+    tdDel.appendChild(delBtn); tr.appendChild(tdDel);
+
+    tbody.appendChild(tr);
+  });
+}
+
+function recalcRow(row){
+  var qty=parseFloat(row.qty)||0, price=parseFloat(row.price)||0;
+  row.total = qty*price;
+}
+
+/* ---------------- autocomplete suggest ---------------- */
+function renderSuggest(row, inputEl, containerTd){
+  var old=containerTd.querySelector('.suggest'); if(old) old.remove();
+  var q=(row.itemName||'').trim();
+  var matches = q ? ITEMS.filter(function(it){ return it.name.indexOf(q)>-1 || it.name.replace(/\s/g,'').indexOf(q.replace(/\s/g,''))>-1; }) : ITEMS.slice(0,6);
+  var box=document.createElement('div'); box.className='suggest';
+  matches.slice(0,7).forEach(function(it){
+    var opt=document.createElement('div'); opt.className='opt';
+    opt.innerHTML='<span class="nm"></span><span class="lp"></span>';
+    opt.querySelector('.nm').textContent=it.name;
+    opt.querySelector('.lp').textContent=fmt(it.last_price)+' / '+it.purchase_unit;
+    opt.addEventListener('mousedown', function(e){ e.preventDefault(); selectItem(row, it); });
+    box.appendChild(opt);
+  });
+  if(q && matches.length===0){
+    var newOpt=document.createElement('div'); newOpt.className='opt newitem';
+    newOpt.textContent='+ آیتم جدید «'+q+'»';
+    newOpt.addEventListener('mousedown', function(e){ e.preventDefault(); openNewItemForm(row, containerTd, q); });
+    box.appendChild(newOpt);
+  }
+  containerTd.appendChild(box);
+}
+function selectItem(row, item){
+  row.itemId=item.id; row.itemName=item.name; row.unit='purchase';
+  row.qty = row.qty || '1'; row.price=priceForUnit(item,'purchase'); recalcRow(row);
+  renderRows(); renderTotals(); scheduleDraftSave();
+  var tr=document.querySelector('tr[data-rid="'+row.rid+'"]'); if(tr){ var qi=tr.querySelector('.cell-qty input'); if(qi){ qi.focus(); qi.select(); } }
+}
+function openNewItemForm(row, containerTd, name){
+  var form=document.createElement('div'); form.className='newitem-form show';
+  form.innerHTML =
+    '<input class="w90" id="niCat" placeholder="دسته">'+
+    '<input class="w90" id="niPU" placeholder="واحد خرید">'+
+    '<input class="w90" id="niUU" placeholder="واحد مصرف">'+
+    '<input class="w90" id="niConv" placeholder="ضریب تبدیل" style="direction:ltr;">'+
+    '<input class="w90" id="niPrice" placeholder="قیمت خرید" style="direction:ltr;">'+
+    '<button id="niSave">افزودن</button>';
+  containerTd.appendChild(form);
+  form.querySelector('#niSave').onclick=function(){
+    var cat=form.querySelector('#niCat').value||'عمومی';
+    var pu=form.querySelector('#niPU').value||'عدد';
+    var uu=form.querySelector('#niUU').value||'عدد';
+    var conv=parseFloat(form.querySelector('#niConv').value)||1;
+    var price=parseFloat(form.querySelector('#niPrice').value)||0;
+    var newItem={ id:(Math.max.apply(null, ITEMS.map(function(i){return i.id;}))||0)+1, name:name, category:cat,
+      purchase_unit:pu, usage_unit:uu, conversion_factor:conv, current_stock:0, avg_cost:0, last_price:price, last_price_date:'—' };
+    ITEMS.push(newItem);
+    selectItem(row, newItem);
+    toast('آیتم جدید به انبار اضافه شد');
+  };
+}
+
+/* ---------------- keyboard navigation ---------------- */
+function handleRowKeydown(e, row, field){
+  if(e.key==='Escape'){ var tr=e.target.closest('tr'); var sg=tr&&tr.querySelector('.suggest'); if(sg) sg.remove(); return; }
+  if(e.ctrlKey && e.key==='Enter'){ e.preventDefault(); doSave(); return; }
+  if(e.key==='Enter'){
+    e.preventDefault();
+    var idx=rows.indexOf(row);
+    if(field==='price' || field==='qty'){
+      if(idx===rows.length-1){
+        rows.push(emptyRow()); renderRows();
+        var newTr=document.querySelector('tr:last-child'); if(newTr){ var fi=newTr.querySelector('.cell-item input'); if(fi) fi.focus(); }
+      } else {
+        var nextTr=document.querySelectorAll('tbody tr')[idx+1];
+        if(nextTr){ var ni=nextTr.querySelector('.cell-item input'); if(ni) ni.focus(); }
+      }
+    } else if(field==='item'){
+      var tr2=e.target.closest('tr'); var qi=tr2&&tr2.querySelector('.cell-qty input'); if(qi) qi.focus();
+    }
+  }
+}
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.cell-item')){ document.querySelectorAll('.suggest').forEach(function(s){s.remove();}); }
+});
+
+/* ---------------- toolbar actions ---------------- */
+document.getElementById('addRowBtn').addEventListener('click', function(){ rows.push(emptyRow()); renderRows(); });
+document.getElementById('copyLastBtn').addEventListener('click', function(){
+  rows = LAST_PURCHASE_TEMPLATE.map(function(t){
+    var it=findItemByName(t.name); var r=emptyRow();
+    if(it){ r.itemId=it.id; r.itemName=it.name; r.unit=t.unit; r.qty=String(t.qty); r.price=priceForUnit(it,t.unit); recalcRow(r); }
+    return r;
+  });
+  rows.push(emptyRow());
+  renderRows(); renderTotals(); scheduleDraftSave();
+  toast('ردیفهای خرید قبلی بازیابی شد — مقادیر را بررسی کنید');
+});
+
+/* ---------------- payment ---------------- */
+document.getElementById('payPills').addEventListener('click', function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#payPills button').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active'); paymentMethod=b.dataset.m; renderFtCash(); scheduleDraftSave();
+});
+
+/* ---------------- totals ---------------- */
+function grandTotal(){ return rows.reduce(function(s,r){ return s+(r.total||0); }, 0); }
+function renderTotals(){
+  var total=grandTotal();
+  var el=document.getElementById('ftTotals');
+  var count=rows.filter(function(r){return r.itemId;}).length;
+  el.innerHTML =
+    '<div class="row"><span>تعداد ردیف</span><span>'+count+'</span></div>'+
+    '<div class="row grand"><span>جمع کل</span><span>'+fmt(total)+' تومان</span></div>';
+  renderFtCash();
+}
+function renderFtCash(){
+  var el=document.getElementById('ftCash'); var total=grandTotal();
+  if(paymentMethod==='cash'){
+    var change=cashReceived-total;
+    el.innerHTML =
+      '<div class="amt-row"><input id="cashInput" placeholder="مبلغ پرداختی" value="'+(cashReceived||'')+'">'+
+      '<div class="quick" id="quickCash"></div></div>'+
+      '<div class="change '+(change>=0?'pos':'neg')+'">'+(change>=0?'باقیمانده (برگشت): '+fmt(change):'کسری: '+fmt(Math.abs(change)))+' تومان</div>';
+    document.getElementById('cashInput').oninput=function(){ cashReceived=parseFloat(this.value.replace(/[^0-9.]/g,''))||0; renderFtCash(); scheduleDraftSave(); };
+    var qc=document.getElementById('quickCash');
+    [total, Math.ceil(total/100000)*100000, Math.ceil(total/500000)*500000].filter(function(v,i,a){return v>0 && a.indexOf(v)===i;}).forEach(function(v){
+      var b=document.createElement('button'); b.textContent=fmt(v); b.onclick=function(){ cashReceived=v; renderFtCash(); scheduleDraftSave(); };
+      qc.appendChild(b);
+    });
+  } else if(paymentMethod==='credit'){
+    el.innerHTML = '<div class="ft-due"><label>سررسید</label><input id="dueDateInput" placeholder="مثلاً ۱۵ دی" value="'+dueDate+'"></div><div class="change neg">کل مبلغ به بدهی تأمینکننده اضافه میشود</div>';
+    document.getElementById('dueDateInput').oninput=function(){ dueDate=this.value; scheduleDraftSave(); };
+  } else {
+    el.innerHTML = '<div class="change pos">پرداخت کامل — '+fmt(total)+' تومان</div>';
+  }
+}
+
+/* ---------------- save ---------------- */
+document.getElementById('saveBtn').addEventListener('click', doSave);
+function doSave(){
+  var valid = rows.filter(function(r){ return r.itemId && parseFloat(r.qty)>0; });
+  if(valid.length===0){ toast('حداقل یک ردیف معتبر وارد کنید'); return; }
+  var results=[];
+  valid.forEach(function(r){
+    var item=findItemById(r.itemId);
+    var qty=parseFloat(r.qty)||0, price=parseFloat(r.price)||0;
+    var delta=usageDelta(item, qty, r.unit);
+    var costPerUsage = r.unit==='purchase' ? price/item.conversion_factor : price;
+    var oldStock=item.current_stock, oldAvg=item.avg_cost;
+    var newStock=oldStock+delta;
+    var newAvg = newStock>0 ? ((oldStock*oldAvg)+(delta*costPerUsage))/newStock : costPerUsage;
+    item.current_stock=newStock; item.avg_cost=Math.round(newAvg);
+    item.last_price = r.unit==='purchase' ? price : Math.round(price*item.conversion_factor);
+    item.last_price_date='همین الان';
+    results.push({ name:item.name, delta:delta, unit:item.usage_unit, newStock:newStock, newAvg:item.avg_cost });
+  });
+  showResult(results, grandTotal());
+  rows=[emptyRow()]; cashReceived=0; dueDate=''; storeClear('purchase_draft_v1');
+  renderRows(); renderTotals();
+}
+function showResult(results, total){
+  var box=document.getElementById('resultBox');
+  var lines = results.map(function(r){
+    return '<div class="result-line"><div><div class="nm">'+r.name+'</div><div class="meta">موجودی جدید: '+fmt(r.newStock)+' '+r.unit+' — میانگین هزینه: '+fmt(r.newAvg)+' تومان/'+r.unit+'</div></div><div class="delta">+'+fmt(r.delta)+' '+r.unit+'</div></div>';
+  }).join('');
+  box.innerHTML =
+    '<div class="result-head"><h3>خرید ثبت شد</h3><span class="ok">✓ موجودی بهروز شد</span></div>'+
+    '<div class="result-body">'+lines+'<div class="result-line" style="border-top:1.5px solid var(--page-border-strong); margin-top:4px;"><div class="nm">جمع خرید</div><div class="nm">'+fmt(total)+' تومان</div></div></div>'+
+    '<div class="result-foot"><button id="resultClose">خرید بعدی</button></div>';
+  document.getElementById('resultClose').onclick=function(){ document.getElementById('resultOverlay').classList.remove('show'); };
+  document.getElementById('resultOverlay').classList.add('show');
+  toast('ذخیره شد و موجودی بهروز شد');
+}
+document.getElementById('resultOverlay').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+
+/* ---------------- global shortcuts ---------------- */
+document.addEventListener('keydown', function(e){
+  if(e.ctrlKey && e.key==='Enter'){ e.preventDefault(); doSave(); }
+});
+
+renderRows();
+renderTotals();
+})();
+</script>
+
+
+</body></html>
