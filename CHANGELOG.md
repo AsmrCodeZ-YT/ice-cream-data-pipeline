@@ -1,0 +1,20 @@
+# Changelog
+
+Generated from git history by `scripts/update_changelog.py`. Do not edit by hand.
+Format: `- YYYY-MM-DD - <type>(<scope>): <title> (<short-hash>)`.
+
+## Features
+
+- 2026-12-09 - feat(newinit): init again. (6abe678)
+- 2026-12-09 - feat(save): add all information mvp-olap. (98853f3)
+- 2026-12-09 - feat(website): update version 0.2 booksalespannel. (176ad8d)
+- 2026-12-09 - feat(website): add pannels - booksalespannel,salespannel (99fbbe7)
+
+## Documentation
+
+- 2026-12-20 - docs(olap): add git workflow rules and changelog generator (d356e97)
+- 2026-12-20 - docs(olap): add agent operating docs and opencode config (8225021)
+
+## Other
+
+- 2026-12-04 - Initial commit (65b5733)
