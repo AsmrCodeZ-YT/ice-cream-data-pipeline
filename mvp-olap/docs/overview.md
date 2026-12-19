@@ -68,6 +68,7 @@ exact namespaces and the current model drift.
 | Trino catalog | `trino/catalog/iceberg.properties` | REST catalog pointing at `rest:8181` + `s3://warehouse/` |
 | Domain specification | `sheama/BookSalesPannel.md` | Persian spec of the ledger tables and business rules |
 | Superset config | `docker/` | Stock Superset docker bootstrap + local overrides |
+| Git history / changelog | `../CHANGELOG.md`, `../scripts/update_changelog.py`, `docs/git-workflow.md` | Title-only committed changes log generated from Conventional Commits, grouped by category |
 
 ## Current state (as found on 2026-12-20, Docker was NOT running)
 
@@ -86,6 +87,9 @@ Present in the repo:
 - No Superset dashboards, datasets, or database connections are stored in the
   repo. Superset metadata lives in the Postgres volume (`db_home`), so BI work
   done in the UI is not version-controlled.
+- Git workflow and changelog automation: repo-root `CHANGELOG.md` is generated
+  from git history and groups one-line commit titles into features, fixes, and
+  other categories; rules live in `docs/git-workflow.md`.
 
 Not implemented yet:
 

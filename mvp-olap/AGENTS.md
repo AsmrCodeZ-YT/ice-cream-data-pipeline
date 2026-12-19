@@ -8,7 +8,7 @@ All paths below are relative to `mvp-olap/`.
 
 ## Read this first (every task, before planning)
 
-OpenCode auto-loads this `AGENTS.md`; `opencode.json` also injects the four
+OpenCode auto-loads this `AGENTS.md`; `opencode.json` also injects the five
 project docs on every session. Still, explicitly read them in this order
 before producing a plan:
 
@@ -17,7 +17,9 @@ before producing a plan:
    known gaps.
 3. `docs/must-do.md` - required workflow, conventions, definition of done.
 4. `docs/must-not.md` - hard prohibitions (never violate these).
-5. Latest entries in `docs/decisions.md` - open questions and recorded
+5. `docs/git-workflow.md` - commit convention, staging rules, changelog
+   categories and update rhythm.
+6. Latest entries in `docs/decisions.md` - open questions and recorded
    requirements.
 
 If anything is missing or contradicts the repo, say so before acting. Do not
@@ -36,7 +38,12 @@ assume a table, column, view, or running container exists; check.
 5. VERIFY    run the change or closest check; capture real output
 6. RECORD    append new requirements/decisions to docs/decisions.md; update
              affected docs when structure/naming/commands change
-7. REPORT    files changed, verification evidence, open questions
+7. COMMIT    stage only task files by explicit path; Conventional Commit
+             (details in docs/git-workflow.md)
+8. LOG       python ../scripts/update_changelog.py ; commit the updated
+             CHANGELOG.md as "docs(changelog): record <short-hash>"
+9. REPORT    files changed, verification evidence, commit hashes, open
+             questions
 ```
 
 Never present unverified work as done. If the stack is down or a dependency is
@@ -47,8 +54,11 @@ missing, state exactly what could not be checked.
 - Do not destroy data or volumes: no `docker compose down -v`, no volume
   removal, no DROP/PURGE, do not execute the notebook's
   `drop_namespace_with_views("demo.shop")` cell.
-- Do not reset/restore/revert git state; do not touch deleted files
-  `generate_data.py` / `t.py`; do not commit/push unless asked.
+- Do not reset/restore/revert/rewrite git history; do not touch deleted files
+  `generate_data.py` / `t.py` or the modified `.gitignore`. Commit only
+  verified work using Conventional Commits and explicit staging (never
+  `git add -A`); push only when asked. Update `CHANGELOG.md` via the script,
+  never by hand (see `docs/git-workflow.md`).
 - Do not edit legacy/reference files: `docker-compose copy.yml`,
   `../mvp-oltp/**`, `docker/**` upstream assets, or rename catalogs/ports
   others depend on (`iceberg` Trino catalog, ports 8080 Trino / 8081 Spark UI /
@@ -67,7 +77,9 @@ missing, state exactly what could not be checked.
 
 ## Current focus (baseline: 2026-12-20)
 
-- Documentation baseline created. No code or data changed.
+- Documentation baseline created; git workflow and changelog automation in
+  place (Conventional Commits on `main`, root `CHANGELOG.md` generated from
+  git log). No pipeline code or data changed.
 - Docker was NOT running during doc creation; commands below were not
   verified live in that session.
 - Open items blocking feature work (details in `docs/decisions.md`):
@@ -87,7 +99,10 @@ missing, state exactly what could not be checked.
 | `trino/catalog/iceberg.properties` | Trino Iceberg REST catalog (`iceberg`) |
 | `sheama/BookSalesPannel.md` | Domain spec of the ledger tables (read-only reference) |
 | `docker/` | Stock Superset Docker assets + local dev `.env` |
-| `docs/` | Agent docs: overview, architecture, must-do, must-not, decisions |
+| `docs/` | Agent docs: overview, architecture, must-do, must-not, git-workflow, decisions |
+| `docs/git-workflow.md` | Commit convention, staging rules, changelog categories and rhythm |
+| `../CHANGELOG.md` | Generated categorized git history, one title line per commit |
+| `../scripts/update_changelog.py` | Rebuilds `CHANGELOG.md` from `git log`; `--check` validates |
 
 ## Commands
 
@@ -110,6 +125,12 @@ docker exec -i trino trino --catalog iceberg --schema reporting \
 # generate the star-schema dataset (host needs pyiceberg, pyarrow, faker;
 # stack must be up: REST on localhost:8181, S3 on localhost:9000)
 python gen_BookOfSales.py
+
+# rebuild CHANGELOG.md from git history after committing a change
+python ../scripts/update_changelog.py
+
+# verify CHANGELOG.md is current (exit 1 if not)
+python ../scripts/update_changelog.py --check
 ```
 
 UIs: Superset http://localhost:8088, Trino http://localhost:8080, Spark UI

@@ -128,3 +128,60 @@ old one `superseded`. Keep entries short and factual.
 - Impact: view deployment repeatability.
 - Follow-up: if star-schema views stay, decide whether to move them under
   `views/` or add a separate apply script.
+
+## 2026-12-20 - Git workflow and categorized changelog
+
+- Source: user instruction
+- Status: accepted
+- Context: User wants git history to progress cleanly and every commit state
+  documented as headings-only in one MD file, with features separated from
+  fixes and everything else.
+- Decision / requirement:
+  - Conventional Commits: `type(scope): summary`; allowed types `feat`, `fix`,
+    `data`, `perf`, `refactor`, `docs`, `test`, `chore`, `build`, `ci`,
+    `style`, `revert`; `!` marks breaking changes. Scopes: `olap`, `views`,
+    `mart`, `trino`, `superset`, `infra`, `docs`, `changelog`, `oltp`, `repo`.
+  - Atomic commits directly on `main`, explicit path staging only, commit only
+    verified work, never push unless asked. Agent commits are authorized after
+    a verified task (replaces the earlier "do not commit unless asked").
+  - Single repo-root `CHANGELOG.md`, generated from `git log` by
+    `scripts/update_changelog.py`; one-line titles only
+    (`- YYYY-MM-DD - <type>(<scope>): <summary> (<short-hash>)`), newest first
+    per section. Sections: Breaking Changes, Features, Bug Fixes,
+    Data & Schema, Performance, Refactoring, Documentation, Tests,
+    Maintenance, Reverts, Other. Merge commits skipped; `docs(changelog)`
+    bookkeeping commits excluded; empty sections omitted.
+  - After each change commit: regenerate changelog and commit it as
+    `docs(changelog): record <short-hash>`. Never hand-edit `CHANGELOG.md`.
+  - Legacy history (6 commits) backfilled as-is: legacy `feat(...)` commits
+    are Features, `Initial commit` is Other, merge commit skipped; no history
+    rewrite.
+- Impact: `CHANGELOG.md`, `scripts/update_changelog.py`,
+  `docs/git-workflow.md`, `AGENTS.md`, `opencode.json`, `docs/must-do.md`,
+  `docs/must-not.md`, `docs/architecture.md`, `docs/overview.md`.
+- Follow-up: keep following the commit + changelog rhythm on every task.
+
+## 2026-12-20 - Working-tree .gitignore ignores everything
+
+- Source: repo finding
+- Status: open
+- Context: The uncommitted `.gitignore` modification adds a final `*` line, so
+  all untracked files are ignored. It is a pre-existing working-tree change
+  and was left untouched.
+- Decision / requirement: Never edit or commit `.gitignore` without a task
+  about it. Stage intended new files with `git add -f <path>` explicitly.
+- Impact: all commits that add new files (docs, script, `CHANGELOG.md` were
+  force-added).
+- Follow-up: ask the user whether the `*` line should be removed.
+
+## 2026-12-20 - Repository directory renamed (misspelled)
+
+- Source: repo finding
+- Status: open
+- Context: The workspace folder was renamed from `ice-cream-data-pipeline` to
+  `coffie-shop-data-pipeline`. Docs and scripts use paths relative to the
+  repository root, so nothing depends on the directory name.
+- Decision / requirement: Do not rename the folder as a side effect; if it
+  matters, mention it and ask.
+- Impact: local workspace only; no repository files affected.
+- Follow-up: ask the user if the misspelled folder name should be corrected.

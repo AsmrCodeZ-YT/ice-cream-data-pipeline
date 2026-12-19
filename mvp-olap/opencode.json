@@ -4,6 +4,7 @@
     "docs/overview.md",
     "docs/architecture.md",
     "docs/must-do.md",
-    "docs/must-not.md"
+    "docs/must-not.md",
+    "docs/git-workflow.md"
   ]
 }

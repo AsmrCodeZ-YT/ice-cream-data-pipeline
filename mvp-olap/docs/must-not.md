@@ -6,14 +6,28 @@ them, stop and ask the user.
 
 ## 1. Git and repo safety
 
-- Do NOT reset, checkout, restore, revert, rebase, force-push, or rewrite git
-  history.
-- Do NOT undo existing working-tree changes, including the deleted files
-  `mvp-olap/generate_data.py` and `mvp-olap/t.py`. If they matter, mention them
-  and ask.
+- Do NOT reset, checkout, restore, revert, amend, rebase, squash, force-push,
+  or rewrite git history that already exists. Legacy commits stay as they are.
+- Do NOT undo existing working-tree changes, including the modified
+  `.gitignore` and the deleted files `mvp-olap/generate_data.py` and
+  `mvp-olap/t.py`. If they matter, mention them and ask. Never edit
+  `.gitignore` as a side effect; its current working-tree copy ends with `*`.
 - Do NOT delete untracked artifacts (`coffee_shop_analytics.zip`,
   `notebooks/.ipynb_checkpoints/`, docs, etc.) unless explicitly asked.
-- Do NOT commit or push unless the user asks.
+- Do NOT push to any remote unless the user explicitly asks. Commits are
+  allowed only under `docs/git-workflow.md`: verified task, Conventional
+  Commit, explicit staging, direct on `main`.
+- Do NOT stage unrelated changes. Never run `git add -A`, `git add .`, or
+  `git add -u`; stage explicit paths only. Never commit the modified
+  `.gitignore` or the deleted `generate_data.py` / `t.py` unless the task is
+  explicitly about them.
+- Do NOT commit unverified or broken work, and do NOT create commit types or
+  categories outside `docs/git-workflow.md` (update the doc, the script, and
+  `docs/decisions.md` first).
+- Do NOT hand-edit `CHANGELOG.md`; it is generated from `git log` by
+  `scripts/update_changelog.py`. Never write narrative descriptions there.
+- Do NOT skip the changelog update after a commit unless `CHANGELOG.md` did
+  not change.
 - Do NOT rename or move existing directories (including the misspelled
   `sheama/`) as a side effect of another task.
 
