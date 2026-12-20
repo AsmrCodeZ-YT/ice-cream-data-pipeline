@@ -17,6 +17,7 @@ Format: `- YYYY-MM-DD - <type>(<scope>): <title> (<short-hash>)`.
 
 ## Documentation
 
+- 2026-12-20 - docs(olap): document independent data mart architecture and rules (75256fd)
 - 2026-12-20 - docs(olap): add git workflow rules and changelog generator (d356e97)
 - 2026-12-20 - docs(olap): add agent operating docs and opencode config (8225021)
 
