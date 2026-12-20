@@ -12,20 +12,21 @@ growing project consistent and make every change verifiable.
    - `git status --short` (see what is changed or deleted right now).
    - `docker ps` (is the stack up?).
    - If Trino is up: `SHOW CATALOGS`, `SHOW SCHEMAS IN iceberg`,
-     `SHOW TABLES IN iceberg.<schema>`.
-3. Restate the task in one or two sentences and name the layer(s) involved
-   (ledger / mart / reporting view / Superset / infra).
+     `SHOW TABLES IN iceberg.<schema>` (including the independent mart
+     schemas).
+3. Restate the task in one or two sentences and name the stage/layer involved
+   (mart generator / schema / insights / mart.sql view / Superset / infra).
 4. Present a short plan before editing: goal, files to change, data model
    impact, verification step, risks. Only pause for approval when the change is
-   destructive, irreversible, changes a schema contract, or picks between
-   competing models. Otherwise proceed.
+   destructive, irreversible, changes a schema contract, changes security
+   configuration, or picks between competing models. Otherwise proceed.
 
 ## 2. The rhythm (repeat for every change)
 
 ```text
 READ      docs + git status + live state
-CHANGE    smallest vertical slice, one layer at a time
-VALIDATE  run the thing or the closest possible check; capture real output
+CHANGE    smallest vertical slice, one mart/stage at a time
+VALIDATE  run the validator/generator/view or closest possible check; capture real output
 RECORD    update docs/decisions.md and affected docs
 COMMIT    stage only task files by explicit path; Conventional Commit
 LOG       run update_changelog.py; commit CHANGELOG.md update
@@ -33,32 +34,74 @@ REPORT    what changed, how it was verified, commit hashes, what is still open
 ```
 
 - Prefer several small, verified steps over one large unverified rewrite.
-- If a task spans layers, go in order: raw/ledger -> mart -> view -> BI.
-- Do not start unrelated cleanup while doing a task.
+- If a task spans stages, go in order:
+  generator/table model -> schema.md -> insights.md -> mart.sql views -> BI.
+- Keep each data mart independent. Do not start unrelated cleanup while doing a
+  task.
 
 ## 3. Must do when editing
 
-- Keep scripts idempotent: `CREATE OR REPLACE VIEW`, overwrite mode, or
+- Follow the independent data mart package contract:
+  `data_marts/<mart_slug>/` contains **exactly four non-empty files**:
+  `generator.py`, `schema.md`, `insights.md`, `mart.sql`.
+  No extra or missing files inside a package.
+- One mart owns one schema `iceberg.<mart_slug>` and all its physical tables,
+  data, and analytical views. Zero cross-mart or legacy-shared-schema
+  dependencies (`shop`, `mart`, `shop_mart`, `reporting` are forbidden).
+- `generator.py` owns physical table creation and synthetic data through the
+  REST catalog/object storage, declares `MART_SCHEMA = "<mart_slug>"`, uses a
+  fixed seed and overwrite semantics, and never drops/purges tables. Keep
+  config constants at the top and a `__main__` block in the existing generator
+  pattern.
+- `mart.sql` creates/replaces analytical Trino views only:
+  - `CREATE OR REPLACE VIEW iceberg.<mart_slug>.v_<name> AS ...`
+  - fully qualified names in the mart's own schema only;
+  - no `CREATE TABLE`, `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `DROP`, `ALTER`,
+    `TRUNCATE`, schema DDL, or materialized-view statements;
+  - no writes to physical tables/data.
+- `insights.md` documents WHAT to analyze; `mart.sql` implements HOW via Trino
+  views. Keep them separate and do not invent business insights in
+  `insights.md` unless explicitly tasked with Business Insight Discovery.
+  Required insight fields are documented in `docs/templates/insights.md`:
+  priority, insight name, business question, description/purpose, KPI
+  formulas, required columns/dimensions, analytical requirements, recommended
+  visualization, Superset color/layout requirements.
+- A future dashboard-generation agent may only convert existing insights and
+  existing Trino views into Superset datasets/charts/dashboards and a separate
+  dashboard ZIP. It must not invent insights/KPIs or write analytical SQL.
+  Never put ETL/aggregation logic inside Superset; metrics belong to `mart.sql`
+  views.
+- Keep the two outputs separate: the four-file core mart package and the
+  future Superset-compatible dashboard ZIP. `scripts/package_mart.sh` must
+  package only the four core files under `dist/marts/<mart_slug>.zip`.
+  Never include, delete, modify, move, replace, or unpack
+  `coffee_shop_analytics.zip`.
+- `scripts/deploy_mart.sh` is optional convenience, not mandatory; the four
+  core files must work independently.
+- Keep scripts/views idempotent: `CREATE OR REPLACE VIEW`, overwrite mode, or
   guarded create/drop logic. Re-running must not corrupt state.
-- Use fully qualified object names (`iceberg.reporting.vw_x`,
-  `iceberg.shop_mart.fact_sales`, etc.) in SQL that runs through Trino.
-- Views go in `views/vw_<name>.sql`, `CREATE OR REPLACE VIEW`, and are then
-  applied with `./deploy_views.sh`. The script picks up new `.sql` files
-  automatically.
 - Tables that Trino/Superset must read are written through the REST catalog
   (`http://localhost:8181` from host, `http://rest:8181` inside Docker) into
-  `s3://warehouse/`.
-- Preserve the domain contract from `sheama/BookSalesPannel.md`: ISO Gregorian
-  dates in storage, integer money, 0/1 booleans, soft deletes, per-line
-  `payment_type` (`cash`/`credit`), audit tables (`event_log`,
-  `price_history`, `stock_movements`).
+  `s3://warehouse/`. Trino is read-only reporting: never create/modify/delete
+  physical tables or data from Trino.
+- Preserve the domain contract from `sheama/BookSalesPannel.md` where the mart
+  models ledger data: ISO Gregorian dates in storage, integer money, 0/1
+  booleans, soft deletes, per-line `payment_type` (`cash`/`credit`), audit
+  tables (`event_log`, `price_history`, `stock_movements`). Document any
+  intentional mart-specific model differences in that mart's `schema.md`.
 - Soft-delete semantics: never hard-delete business rows; change status and
   write an `event_log` row where the ledger model is used.
 - Keep changes minimal and in the style of the surrounding code (snake_case
-  SQL, Python/PySpark/Arrow patterns already present).
-- Use the existing generator pattern for new seed data (`reset_table` /
-  overwrite writes, fixed seed, config constants at the top, `__main__` block).
-- Write docs, code comments, and commit messages in English.
+  SQL, Python/PyArrow/PyIceberg patterns already present). Keep each mart's
+  `schema.md` aligned with its `generator.py` and `mart.sql`.
+- Use the existing generator pattern for new seed data (`create_table_if_not_exists`
+  + `overwrite`, fixed seed, config constants at the top, `__main__` block).
+- Do not change security configuration or add auth/OPA services without a
+  verified plan and explicit user approval. Do not use blanket
+  `iceberg.security=READ_ONLY`; document fine-grained access-control design
+  first (see `docs/architecture.md` section 8).
+- Write docs, code comments, and SQL in English. **Always reply to the user in
+  English** (explicit requirement; add any user-facing report in English).
 - Follow `docs/git-workflow.md` for every commit: Conventional Commit header
   (`type(scope): summary`), one logical change per commit, explicit staging
   (`git add <path>`), never `git add -A` / `git add .`. Do not mix unrelated
@@ -70,16 +113,24 @@ REPORT    what changed, how it was verified, commit hashes, what is still open
 - Commit only after verification and doc updates. Push only when the user
   explicitly asks.
 - Run verification that actually applies to your change, for example:
-  - SQL change: run the statement and show the result row count or sample.
-  - View change: `./deploy_views.sh` then
-    `docker exec -i trino trino --catalog iceberg --schema reporting --execute "SHOW TABLES"`.
-  - Notebook change: make sure the affected cells still reference existing
-    tables/columns; note that full run requires Jupyter on :8888.
-  - Generator change: run it or state clearly that it was not run and why.
-- When verification is impossible (stack down, dependency missing), say so
-  explicitly in the report. Never present an unverified result as done.
+  - Package/mart change: `python3 scripts/validate_mart.py <mart_slug>` or
+    `python3 scripts/validate_mart.py --all`; expect exactly four files and
+    own-schema-only SQL.
+  - Generator change: run `generator.py` (or state clearly why not, e.g.
+    missing `pyiceberg`/`pyarrow` or stack down) and query row counts through
+    Trino.
+  - View change: apply `data_marts/<mart_slug>/mart.sql` via Trino (or
+    `./scripts/deploy_mart.sh <mart_slug>`) then
+    `docker exec -i trino trino --execute "SHOW TABLES IN iceberg.<mart_slug>"`
+    and sample the view.
+  - Packaging change: run `./scripts/package_mart.sh <mart_slug>` and verify
+    the archive contains exactly `generator.py`, `insights.md`, `mart.sql`,
+    `schema.md`.
+- When verification is impossible (stack down, dependency missing, permission
+  denied), say so explicitly in the report. Never present an unverified result
+  as done.
 - Report at the end: files changed, verification commands + actual output
-  summary, open questions/next steps.
+  summary, commit hashes, open questions/next steps.
 
 ## 4. Git and changelog
 
@@ -131,24 +182,38 @@ requirement, decision, or constraint as soon as it appears:
 These are tracked in `docs/decisions.md`. Do not pick an answer while
 implementing something else; raise them when they block the task:
 
-- Canonical data model: ledger (`shop.*` / `mart.*`) or star schema
-  (`iceberg.shop_mart`).
-- How Spark should write to the REST catalog so Trino sees the same tables.
-- Where `iceberg.mart.daily_sales` should come from for
-  `views/vw_sales_performance.sql`.
+- Fine-grained Trino/REST access control: proposed OPA/authentication design
+  needs explicit approval before adding services or changing config.
+- Dropping/purging live legacy schemas (`iceberg.shop`, `iceberg.mart`,
+  `iceberg.shop_mart`, `iceberg.reporting`): requires explicit approval of the
+  exact statement and target.
+- Root-owned original `notebooks/datamart.ipynb`: archived copy exists in
+  `legacy/`, but removing the original requires elevated permission/user
+  decision.
 - How Superset assets (database connection, datasets, dashboards) should be
-  versioned, if at all.
+  versioned/exported in the future dashboard-generation stage.
+- The canonical data model question is resolved: independent `data_marts`
+  packages are canonical; legacy shared models are archived/not consumed.
+- REST catalog usage for Trino/Superset visibility is resolved: all new marts
+  write through the REST catalog. Legacy Spark notebook is archived.
+- Legacy `iceberg.mart.daily_sales` mismatch is resolved by archiving; new
+  `daily_sales` mart owns `iceberg.daily_sales.v_daily_sales` and
+  `v_sales_performance`.
 
 ## 7. Definition of done
 
 A task is done only when:
 
 - [ ] The change works and is idempotent / safe to re-run.
+- [ ] The four-file package contract and own-schema isolation are respected.
 - [ ] Verification was run, with real output captured, or the limitation is
-      stated explicitly.
+      stated explicitly (including permission/dependency/stack limits).
 - [ ] `docs/decisions.md` has an entry for any new decision/requirement.
 - [ ] Affected docs (`overview.md`, `architecture.md`, `must-do.md`,
       `must-not.md`, `git-workflow.md`) are updated.
+- [ ] Existing legacy assets and legacy schemas, and
+      `coffee_shop_analytics.zip`, were not modified/moved/deleted (unless the
+      task explicitly approved it; ZIP is always protected).
 - [ ] Change is committed with a Conventional Commit (explicit task files
       only) when commits are part of the task.
 - [ ] `CHANGELOG.md` was regenerated and its update committed (or no commit

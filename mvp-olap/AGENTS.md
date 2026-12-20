@@ -1,8 +1,9 @@
 # Coffee Shop OLAP MVP - OpenCode Agent Guide
 
 This folder (`mvp-olap/`) is the analytics (OLAP) part of a coffee-shop ledger
-project. It is a local Docker lakehouse MVP that will grow step by step. This
-file is the operating contract for any AI agent (OpenCode) working here.
+project. It is a local Docker lakehouse MVP organized as independent data
+marts. This file is the operating contract for any AI agent (OpenCode) working
+here.
 
 All paths below are relative to `mvp-olap/`.
 
@@ -13,8 +14,8 @@ project docs on every session. Still, explicitly read them in this order
 before producing a plan:
 
 1. `docs/overview.md` - what the MVP does, current state, scope, glossary.
-2. `docs/architecture.md` - services, catalogs, layers, schemas, file map,
-   known gaps.
+2. `docs/architecture.md` - services, catalogs, independent marts, legacy
+   archive, security design, known gaps.
 3. `docs/must-do.md` - required workflow, conventions, definition of done.
 4. `docs/must-not.md` - hard prohibitions (never violate these).
 5. `docs/git-workflow.md` - commit convention, staging rules, changelog
@@ -30,12 +31,14 @@ assume a table, column, view, or running container exists; check.
 ```text
 1. LOAD      the docs above (already in context)
 2. INSPECT   git status --short ; docker ps ; if Trino is up, SHOW SCHEMAS /
-             SHOW TABLES in iceberg
-3. PLAN      goal, files, layer(s), data-model impact, verification, risks.
-             Ask only for destructive / irreversible / model-choice decisions.
-4. CHANGE    smallest vertical slice, in layer order:
-             ledger/shop -> mart -> reporting view -> Superset
-5. VERIFY    run the change or closest check; capture real output
+             SHOW TABLES in iceberg and in data mart schemas
+3. PLAN      goal, files, stage(s), data-model impact, verification, risks.
+             Ask only for destructive / irreversible / security / model-choice
+             decisions.
+4. CHANGE    smallest vertical slice, in mart stage order:
+             generator/table model -> schema.md -> insights.md -> mart.sql
+             views -> Superset
+5. VERIFY    run validator/generator/view or closest check; capture real output
 6. RECORD    append new requirements/decisions to docs/decisions.md; update
              affected docs when structure/naming/commands change
 7. COMMIT    stage only task files by explicit path; Conventional Commit
@@ -46,56 +49,81 @@ assume a table, column, view, or running container exists; check.
              questions
 ```
 
-Never present unverified work as done. If the stack is down or a dependency is
-missing, state exactly what could not be checked.
+Never present unverified work as done. If the stack is down, a dependency is
+missing, or a permission is denied, state exactly what could not be checked.
 
 ## Non-negotiables (summary - full list in `docs/must-not.md`)
 
 - Do not destroy data or volumes: no `docker compose down -v`, no volume
-  removal, no DROP/PURGE, do not execute the notebook's
-  `drop_namespace_with_views("demo.shop")` cell.
+  removal, no DROP/PURGE on existing namespaces (including legacy schemas),
+  do not execute archived notebook/drop-helper cells.
 - Do not reset/restore/revert/rewrite git history; do not touch deleted files
   `generate_data.py` / `t.py` or the modified `.gitignore`. Commit only
   verified work using Conventional Commits and explicit staging (never
   `git add -A`); push only when asked. Update `CHANGELOG.md` via the script,
   never by hand (see `docs/git-workflow.md`).
-- Do not edit legacy/reference files: `docker-compose copy.yml`,
+- Do not edit legacy/reference files: `legacy/**`, `docker-compose copy.yml`,
   `../mvp-oltp/**`, `docker/**` upstream assets, or rename catalogs/ports
   others depend on (`iceberg` Trino catalog, ports 8080 Trino / 8081 Spark UI /
   8181 REST / 9000 S3 / 8088 Superset).
-- Do not invent a third data model or rename namespaces; ledger
-  (`demo.shop` / `demo.mart`) and star schema (`iceberg.shop_mart`) coexist and
-  the canonical one is still OPEN (see `decisions.md`).
-- Do not write to Iceberg from Trino; Trino is read-only reporting. Data that
-  Trino/Superset must see is written through the REST catalog
-  (`localhost:8181`, warehouse `s3://warehouse/`).
-- Do not put ETL logic in Superset. Do not change schemas or fixture
-  parameters as a hidden side effect.
-- Do not add services/ports/dependencies without plan and approval.
-- Do not pretend gaps are fixed: `views/vw_sales_performance.sql` reads
-  `iceberg.mart.daily_sales`, which nothing in the repo creates yet.
+- Independent `data_marts/<mart_slug>/` packages are canonical. Each contains
+  exactly four files: `generator.py`, `schema.md`, `insights.md`, `mart.sql`.
+  One mart owns `iceberg.<mart_slug>` with zero cross-mart or legacy-schema
+  dependencies.
+- Do not write physical tables/data from Trino; Trino executes `mart.sql` to
+  create/replace analytical views only. Generator writes physical tables
+  through the REST catalog (`localhost:8181`, warehouse `s3://warehouse/`).
+- `insights.md` is WHAT (future insight-discovery output); `mart.sql` is HOW.
+  Do not invent business insights/KPIs; the future dashboard-generation agent
+  only consumes existing insights/views and produces a separate Superset
+  dashboard ZIP. It must not write analytical SQL.
+- Never delete, modify, move, replace, unpack, or include
+  `coffee_shop_analytics.zip` in any package or archive.
+- Do not add services/ports/dependencies or change security/auth config
+  without plan and approval. Do not use blanket `iceberg.security=READ_ONLY`;
+  fine-grained access control is designed/documented but not applied.
+- Do not pretend gaps are fixed. Legacy files are archived under `legacy/`
+  (original root-owned notebook remains at its path due filesystem
+  permission); legacy live schemas remain untouched and unused by new marts.
 
 ## Current focus (baseline: 2026-12-20)
 
-- Documentation baseline created; git workflow and changelog automation in
-  place (Conventional Commits on `main`, root `CHANGELOG.md` generated from
-  git log). No pipeline code or data changed.
-- Docker was NOT running during doc creation; commands below were not
-  verified live in that session.
-- Open items blocking feature work (details in `docs/decisions.md`):
-  1. Pick the canonical model (ledger vs star schema).
-  2. Verify/align Spark catalog with the Trino REST catalog.
-  3. Decide where `iceberg.mart.daily_sales` comes from.
+- Eight independent data marts exist with exactly four files each and have
+  been generated/deployed/queried live: `sales_star_schema`, `daily_sales`,
+  `monthly_summary`, `item_performance`, `credit_aging`, `stock_balance`,
+  `item_price_trend`, `cash_credit_flow`.
+- Framework scripts added: `scripts/validate_mart.py`,
+  `scripts/deploy_mart.sh` (optional convenience), `scripts/package_mart.sh`.
+- Legacy model files moved/copied to `legacy/`; legacy live schemas
+  (`iceberg.shop`, `mart`, `shop_mart`, `reporting`) remain untouched. See
+  `docs/decisions.md`.
+- `insights.md` contains templates only; actual insight discovery and
+  Superset dashboard generation are deferred.
+- Open items (details in `docs/decisions.md`):
+  1. Fine-grained Trino/REST access control (OPA/auth design proposed, not
+     applied; needs approval).
+  2. Dropping/purging live legacy schemas requires explicit exact-statement
+     approval.
+  3. Root-owned original `notebooks/datamart.ipynb` cannot be unlinked by the
+     local user; archived copy exists in `legacy/notebooks/`.
+  4. Superset asset versioning/export in the future dashboard stage.
 
 ## Map of this part
 
 | Path | What it is |
 |---|---|
 | `docker-compose.yml` | Active stack: Spark, Iceberg REST, RustFS, Trino, Superset (Postgres, Redis) |
-| `gen_BookOfSales.py` | PyIceberg generator for `iceberg.shop_mart` star schema |
-| `gen-bookofsales.sql` | 3 Trino views over `iceberg.shop_mart` (manual apply) |
-| `notebooks/datamart.ipynb` | Ledger + mart generator (`demo.shop`, `demo.mart`); has destructive drop cell |
-| `views/` + `deploy_views.sh` | Trino reporting views applied into `iceberg.reporting` |
+| `data_marts/<mart_slug>/` | Independent four-file mart packages (8 present) |
+| `data_marts/README.md` | Package layout, rules, commands |
+| `data_marts/*/generator.py` | Per-mart physical tables + synthetic data via REST catalog |
+| `data_marts/*/schema.md` | Per-mart schema documentation |
+| `data_marts/*/insights.md` | Per-mart insight template (deferred stage) |
+| `data_marts/*/mart.sql` | Per-mart Trino `CREATE OR REPLACE VIEW` definitions |
+| `docs/templates/insights.md` | Required insight template fields |
+| `scripts/validate_mart.py` | Validates four-file contract + own-schema isolation |
+| `scripts/deploy_mart.sh` | Optional validate/generate/apply convenience |
+| `scripts/package_mart.sh` | Packages four core files to `dist/marts/<slug>.zip` |
+| `legacy/` | Archived old notebook/generators/views; read-only reference |
 | `trino/catalog/iceberg.properties` | Trino Iceberg REST catalog (`iceberg`) |
 | `sheama/BookSalesPannel.md` | Domain spec of the ledger tables (read-only reference) |
 | `docker/` | Stock Superset Docker assets + local dev `.env` |
@@ -115,16 +143,24 @@ docker compose up -d
 # check what is running
 docker ps --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'
 
-# apply reporting views (uses container "trino")
-./deploy_views.sh
+# validate one mart package or all packages (exactly four files, own schema)
+python3 scripts/validate_mart.py <mart_slug>
+python3 scripts/validate_mart.py --all
+
+# optional convenience: validate -> generate -> apply mart.sql -> list objects
+# (PYTHON_BIN must have pyiceberg and pyarrow; stack must be up)
+PYTHON_BIN=python3 ./scripts/deploy_mart.sh <mart_slug>
+
+# manual apply of a mart's views (uses container "trino")
+docker exec -i trino trino --catalog iceberg --schema <mart_slug> \
+  < data_marts/<mart_slug>/mart.sql
+
+# package exactly the four core files into dist/marts/<mart_slug>.zip
+./scripts/package_mart.sh <mart_slug>
 
 # query Trino from the CLI
-docker exec -i trino trino --catalog iceberg --schema reporting \
-  --execute "SHOW TABLES"
-
-# generate the star-schema dataset (host needs pyiceberg, pyarrow, faker;
-# stack must be up: REST on localhost:8181, S3 on localhost:9000)
-python gen_BookOfSales.py
+docker exec -i trino trino --execute \
+  "SELECT * FROM iceberg.<mart_slug>.v_<name> LIMIT 5"
 
 # rebuild CHANGELOG.md from git history after committing a change
 python ../scripts/update_changelog.py
@@ -139,8 +175,8 @@ http://localhost:9001.
 
 ## Language
 
-Write docs, code comments, SQL, and reports in English. Reply to the user in
-the language they use (the user requested English).
+Write docs, code comments, SQL, and reports in English. Always reply to the
+user in English (explicit requirement).
 
 ## Maintaining these docs
 

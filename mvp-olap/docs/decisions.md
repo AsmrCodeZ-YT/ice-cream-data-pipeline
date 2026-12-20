@@ -185,3 +185,146 @@ old one `superseded`. Keep entries short and factual.
   matters, mention it and ask.
 - Impact: local workspace only; no repository files affected.
 - Follow-up: ask the user if the misspelled folder name should be corrected.
+
+## 2026-12-20 - Independent data marts as canonical architecture
+
+- Source: user instruction
+- Status: done
+- Context: The legacy shared-schema models (`demo.shop`/`demo.mart` notebook
+  and `iceberg.shop_mart` star schema) were replaced by independent data mart
+  packages. User requested replacing and moving legacy files/schemas with the
+  new method.
+- Decision / requirement:
+  - Canonical package: `data_marts/<mart_slug>/` containing exactly four
+    non-empty files: `generator.py`, `schema.md`, `insights.md`, `mart.sql`.
+  - Each mart owns `iceberg.<mart_slug>` and all its tables/data/views with
+    zero dependencies on other marts or legacy schemas (`shop`, `mart`,
+    `shop_mart`, `reporting`).
+  - `generator.py` owns physical table creation and synthetic data through the
+    REST catalog/object storage; uses fixed seed, `MART_SCHEMA`, overwrite
+    semantics, no drops.
+  - `mart.sql` contains Trino `CREATE OR REPLACE VIEW` analytical views only,
+    fully qualified to `iceberg.<mart_slug>.v_*`; Trino never creates or
+    modifies physical tables/data.
+  - `scripts/deploy_mart.sh` is optional convenience, not mandatory; the four
+    core files work independently.
+  - `scripts/validate_mart.py` enforces the four-file contract, own-schema
+    references, `CREATE OR REPLACE VIEW` only, and no physical-write SQL.
+  - `scripts/package_mart.sh` packages exactly the four core files into
+    `dist/marts/<mart_slug>.zip`.
+- Impact: `data_marts/`, `scripts/validate_mart.py`,
+  `scripts/deploy_mart.sh`, `scripts/package_mart.sh`, `data_marts/README.md`,
+  docs, and the live `iceberg.<mart_slug>` schemas (8 marts generated and
+  queried live on 2026-12-20).
+- Follow-up: keep new work inside independent mart packages; do not reconnect
+  to legacy shared schemas.
+
+## 2026-12-20 - insights.md template and stage separation
+
+- Source: user instruction
+- Status: accepted
+- Context: Future business insight discovery, Trino view implementation, and
+  Superset dashboard generation must stay separate so dashboard generation
+  cannot invent metrics/SQL.
+- Decision / requirement:
+  - `insights.md` documents WHAT to analyze, produced by a future Business
+    Insight Discovery agent from `schema.md` and generated data information.
+  - Required fields (template `docs/templates/insights.md`): priority, insight
+    name, business question, description/purpose, KPI formulas, required
+    columns/dimensions, analytical requirements, recommended visualization,
+    Superset color/layout requirements.
+  - `mart.sql` is HOW via Trino views. A future dashboard-generation agent
+    only converts existing insights and views into Superset datasets, charts,
+    dashboards, and a Superset-compatible ZIP; it must not invent
+    insights/KPIs or write analytical SQL.
+  - Current implementation agents must not invent insights in `insights.md`;
+    insight analysis and dashboard generation are deferred.
+- Impact: all `data_marts/*/insights.md`, `docs/templates/insights.md`,
+  docs stage rules.
+- Follow-up: task a Business Insight Discovery agent later; then a dashboard
+  generation stage.
+
+## 2026-12-20 - Trino view-only security design (proposed, not applied)
+
+- Source: user instruction + repo/runtime finding
+- Status: open
+- Context: Trino 484 currently runs unauthenticated with no
+  `access-control.properties`, no `iceberg.security`, and empty grants; the
+  REST fixture is unauthenticated on port 8181 with SQLite metadata. Trino
+  view writes need metadata writes (`SECURITY DEFINER` views). Blanket
+  `iceberg.security=READ_ONLY` would block view deployment. Built-in
+  file-based rules cannot distinguish CREATE VIEW from CREATE/DROP/ALTER TABLE
+  (all use OWNERSHIP) and cannot adequately restrict table procedures.
+- Decision / requirement:
+  - Do not apply blanket `iceberg.security=READ_ONLY`; do not change existing
+    Trino/REST security config until a fine-grained design is verified and
+    explicitly approved.
+  - Recommended direction: Trino authentication + OPA (or equivalent external
+    policy engine) for statement-level policies; adding services/auth needs
+    explicit approval.
+  - Proposed permissions: per-mart BI deployment identity creates/replaces
+    views only in its own schema; Superset identity queries views read-only;
+    no Trino identity creates/modifies/deletes physical tables/data; no
+    cross-mart write identity.
+  - Residual limitation: unauthenticated direct REST/S3 access remains until
+    those are secured too.
+- Impact: `docs/architecture.md` section 8, `docs/must-do.md`,
+  `docs/must-not.md`; no runtime security config changed.
+- Follow-up: ask user for approval/plan to add Trino auth and OPA service
+  configuration, then verify with a permission matrix.
+
+## 2026-12-20 - Core package vs dashboard ZIP separation and ZIP protection
+
+- Source: user instruction
+- Status: accepted
+- Context: Two outputs must stay separate, and the existing
+  `coffee_shop_analytics.zip` is unrelated and must remain completely
+  untouched.
+- Decision / requirement:
+  - Four-file core mart package is one output; future Superset-compatible
+    dashboard ZIP is a separate output.
+  - `scripts/package_mart.sh` packages only the four core files to
+    `dist/marts/<mart_slug>.zip`.
+  - Never delete, modify, move, replace, unpack, or include
+    `coffee_shop_analytics.zip` in any operation or archive.
+- Impact: packaging script, docs, legacy archive notes.
+- Follow-up: future dashboard-generation stage must emit its own ZIP path and
+  leave `coffee_shop_analytics.zip` untouched.
+
+## 2026-12-20 - Legacy files archived; live legacy schemas left untouched
+
+- Source: user instruction ("replace and move legacy file and schema with new
+  method") + permission finding
+- Status: done
+- Context: Legacy generator/views/notebook were superseded by independent data
+  marts. Legacy live schemas exist in the catalog, but dropping/purging them is
+  destructive and requires explicit exact-statement approval.
+- Decision / requirement:
+  - Moved/archived old model assets under `legacy/`: tracked
+    `gen_BookOfSales.py` and `gen-bookofsales.sql` moved there;
+    `deploy_views.sh`, `views/vw_sales_performance.sql`, and a copy of
+    `notebooks/datamart.ipynb` archived there.
+  - `notebooks/datamart.ipynb` original is root-owned (directory root-owned)
+    and could not be unlinked by local user; archived copy exists in
+    `legacy/notebooks/datamart.ipynb`; original must not be executed.
+  - Legacy live namespaces (`iceberg.shop`, `iceberg.mart`,
+    `iceberg.shop_mart`, `iceberg.reporting`) were not modified or dropped;
+    new marts do not consume them.
+  - New independent mart schemas were generated and views applied/verified
+    live on 2026-12-20.
+- Impact: `legacy/`, `legacy/README.md`, all docs; original root-owned
+  notebook still present.
+- Follow-up: ask user/admin if root-owned original notebook path and legacy
+  schemas should be removed later; dropping requires exact approval.
+
+## 2026-12-20 - Always reply to the user in English
+
+- Source: user instruction
+- Status: accepted
+- Context: The user explicitly requested English replies; earlier docs said
+  reply in the language the user uses.
+- Decision / requirement: Write docs, code comments, SQL, and reports in
+  English and always reply to the user in English.
+- Impact: `AGENTS.md`, `docs/must-do.md`, `docs/must-not.md`,
+  `docs/architecture.md`.
+- Follow-up: enforce in every subsequent response.

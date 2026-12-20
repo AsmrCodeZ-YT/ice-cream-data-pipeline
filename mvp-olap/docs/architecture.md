@@ -1,8 +1,8 @@
 # Architecture - Coffee Shop OLAP MVP
 
 Reference of what exists where, how data moves, and which gaps are known.
-Status line: documented 2026-12-20 from repo files; Docker was not running, so
-runtime behavior was not verified live.
+Status: updated 2026-12-20; the independent data marts and their Trino views
+were generated and queried live in the local stack.
 
 ## 1. Services (docker-compose.yml)
 
@@ -36,8 +36,6 @@ Notes:
 
 ## 2. Storage and catalogs
 
-Two catalogs matter, and they are the main source of drift:
-
 ### A) Trino side: `iceberg` catalog
 
 `trino/catalog/iceberg.properties`:
@@ -52,210 +50,287 @@ s3.path-style-access=true
 ```
 
 Trino sees whatever is registered in the REST catalog (`rest` container) backed
-by RustFS. `rest` itself stores metadata where its fixture configures it, and
-data files go to `s3://warehouse/`.
+by RustFS. All new mart physical tables are written through this REST catalog
+(`http://localhost:8181` from host, `http://rest:8181` inside Docker) into
+`s3://warehouse/`. Catalog name in Trino SQL: `iceberg`.
 
-Catalog name in Trino SQL: `iceberg`. Example:
-`SELECT * FROM iceberg.mart.daily_sales`.
+### B) Legacy Spark `demo` catalog (archived)
 
-### B) Spark side: `demo` catalog (notebook)
+The old notebook used Spark catalog `demo` and local `/home/iceberg/warehouse`.
+That workflow is archived under `legacy/` and is not used by new marts. Any
+future Spark job that needs Trino/Superset visibility must write through the
+REST catalog, not a local Hadoop catalog.
 
-`notebooks/datamart.ipynb` calls `spark.catalog.setCurrentCatalog("demo")`
-and writes `demo.shop.*` / `demo.mart.*`. The notebook also mounts
-`./warehouse` (local disk) and the image normally defaults `demo` to a Hadoop
-catalog on `/home/iceberg/warehouse`.
+## 3. Independent data mart packages
 
-Consequence to verify: tables created by the notebook may be local to Spark and
-invisible to Trino. `gen_BookOfSales.py` does it correctly for sharing: it uses
-`load_catalog("rest", uri="http://localhost:8181", warehouse="s3://warehouse/")`
-so its `iceberg.shop_mart` tables live in the REST catalog Trino reads.
-
-Rule: any table Trino/Superset must see has to be written through the REST
-catalog (`localhost:8181` from host, `rest:8181` inside Docker).
-
-## 3. Data layers and naming
-
-Intended layering:
+Canonical structure:
 
 ```text
-raw ledger       shop.*            (demo.shop in notebook)
-marts            mart.*            (demo.mart in notebook)
-reporting views  reporting.vw_*    (Trino, source files views/vw_*.sql)
+data_marts/<mart_slug>/
+  generator.py   # physical tables + synthetic data in iceberg.<mart_slug>
+  schema.md      # complete schema documentation for this mart
+  insights.md    # WHAT to analyze (future insight-discovery output)
+  mart.sql       # HOW: Trino CREATE OR REPLACE VIEW statements only
 ```
 
-Actual namespaces currently referenced in the repo:
+Rules:
 
-| Namespace | Created by | Consumed by | Status |
-|---|---|---|---|
-| `demo.shop` (9 tables) | `notebooks/datamart.ipynb` | `demo.mart` transforms in notebook | Ledger model, Spark-only likely |
-| `demo.mart` (8 tables) | `notebooks/datamart.ipynb` | nothing else in repo | Marts of ledger model |
-| `iceberg.shop_mart` (6 tables) | `gen_BookOfSales.py` | `gen-bookofsales.sql` views | Star-schema model, REST catalog |
-| `iceberg.shop_mart.v_*` (3 views) | `gen-bookofsales.sql` | no consumer in repo | Needs manual apply (no script) |
-| `iceberg.mart` | NOTHING in repo | `views/vw_sales_performance.sql` | Missing / broken dependency |
-| `iceberg.reporting.vw_sales_performance` | `deploy_views.sh` + `views/` | Superset (assumed) | SQL points at missing `iceberg.mart.daily_sales` |
+- Every mart package contains **exactly** these four non-empty files. The
+  validator rejects missing or extra files.
+- One package = one independent mart owning schema `iceberg.<mart_slug>`.
+- Zero dependencies on other marts or legacy shared schemas (`shop`, `mart`,
+  `shop_mart`, `reporting`). `generator.py`, `mart.sql`, and `schema.md` must
+  only reference the mart's own schema.
+- `generator.py` owns physical table creation and synthetic data; it declares
+  `MART_SCHEMA = "<mart_slug>"` and uses the REST catalog with fixed seed and
+  Iceberg overwrite semantics (no drops).
+- `mart.sql` contains analytical `CREATE OR REPLACE VIEW` definitions only,
+  fully qualified to `iceberg.<mart_slug>`. Trino must never create, alter,
+  modify, or drop physical tables or data.
+- `insights.md` documents WHAT to analyze; `mart.sql` implements HOW. They are
+  separate responsibilities (see section 5).
+- Views use lowercase snake_case and the `v_*` naming convention
+  (for example `iceberg.daily_sales.v_sales_performance`).
 
-Do not add a fifth naming scheme. If a new layer is needed, propose it and
-record the decision in `docs/decisions.md`.
+## 4. Data marts currently present
 
-## 4. Ledger model (`shop.*`, spec in `sheama/BookSalesPannel.md`)
+All eight marts exist in the repo, have been generated through the REST
+catalog, and have their views applied in Trino.
 
-Defined in notebook cell "Code" (Spark StructTypes) and the Persian spec.
-
-| Table | Key columns (purpose) |
-|---|---|
-| `settings` | `calendar` (`jalali`/`gregorian`), `currency` (`toman`/`usd`/`eur`), `language` (`fa`/`en`) |
-| `items` | `id`, `name` UNIQUE, `unit`, `current_stock` REAL, `avg_cost` REAL, `last_price` INT, `sale_price` INT, `is_active` INT, `created_at` |
-| `purchases` | `id`, `purchase_date`, `purchase_time`, `entered_at`, `total`, `cash_amount`, `credit_amount`, `currency`, `status` (`active`/`deleted`), `deleted_at` |
-| `purchase_items` | `id`, `purchase_id`, `item_id`, `item_name`, `unit`, `quantity` REAL, `unit_price` INT, `line_total` INT, `payment_type` (`cash`/`credit`), `margin_pct` REAL, `sale_price_before` INT, `sale_price_after` INT |
-| `price_history` | `id`, `item_id`, `purchase_item_id`, `price` INT, `avg_cost_after` REAL, `recorded_at` |
-| `stock_movements` | `id`, `item_id`, `type` (`purchase`/`reversal`), `quantity` REAL (signed), `reference_id`, `created_at` |
-| `credit_settlements` | `id`, `purchase_id`, `purchase_item_id` (nullable), `amount` INT, `settled_at` |
-| `event_log` | `id`, `event_type` (`add`/`delete`/`edit`/`save`/`settle`), `entity` (`row`/`item`/`purchase`/`settings`), `entity_id`, `description`, `payload` JSON text, `created_at` |
-| `drafts` | `id`, `data` JSON text, `updated_at` |
-
-Business rules: outstanding credit = `purchases.credit_amount` minus sum of
-`credit_settlements.amount` for that purchase. Stock balance comes from
-`stock_movements` (`purchase` positive, `reversal` negative). Every delete is
-soft and recorded in `event_log`.
-
-## 5. Mart tables
-
-### In `demo.mart` (notebook, built from `demo.shop.*`, active purchases only)
-
-| Mart | Grain | Measures / columns |
+| Mart (`iceberg.<mart_slug>`) | Physical tables | Views in `mart.sql` |
 |---|---|---|
-| `dim_items` | item | id/name/unit/current_stock/avg_cost/last_price/sale_price/is_active/created_at |
-| `daily_sales` | sale_date | num_purchases, num_line_items, total_revenue, cash_revenue, credit_revenue, avg_line_value |
-| `monthly_summary` | month | num_purchases, total_revenue, cash_revenue, credit_revenue, avg_line_value |
-| `item_performance` | item_id | item_name, unit, num_purchases, total_qty, total_cost, avg/min/max unit_price, last_purchase_date |
-| `credit_aging` | purchase_id | purchase_date, credit_amount, settled_amount, outstanding, aging_days, aging_bucket (`0-30`, `31-60`, `61-90`, `90+`) |
-| `stock_balance` | item_id | total_purchased, total_reversed, net_movement, num_movements |
-| `item_price_trend` | item_id + month | avg_price, min_price, max_price, num_purchases |
-| `cash_credit_flow` | day | cash, credit, total, credit_pct |
+| `sales_star_schema` | `dim_date`, `dim_product`, `dim_customer`, `dim_employee`, `dim_payment_method`, `fact_sales` | `v_purchase_ledger`, `v_daily_sales`, `v_product_performance` |
+| `daily_sales` | `purchases`, `purchase_items` | `v_daily_sales`, `v_sales_performance` |
+| `monthly_summary` | `purchases`, `purchase_items` | `v_monthly_summary` |
+| `item_performance` | `items`, `purchases`, `purchase_items` | `v_dim_items`, `v_item_performance` |
+| `credit_aging` | `purchases`, `credit_settlements` | `v_credit_aging` |
+| `stock_balance` | `stock_movements` | `v_stock_balance` |
+| `item_price_trend` | `price_history` | `v_item_price_trend` |
+| `cash_credit_flow` | `purchases` | `v_cash_credit_flow` |
 
-### In `iceberg.shop_mart` (star schema, `gen_BookOfSales.py`)
+Each mart's exact columns, grains, types, and business rules are documented in
+its own `schema.md`. Generated volumes (verified 2026-12-20) include:
+`sales_star_schema.fact_sales` = 50,000 lines, `dim_customer` = 2,000,
+`dim_employee` = 25; ledger-shaped marts use 1,000 purchases with seed 42;
+`item_price_trend` has 3,000 price records.
 
-- Dimensions: `dim_date` (date_key, full_date, year, quarter, month, day,
-  weekday_name, is_weekend), `dim_product` (product_key, product_id,
-  product_name, category, subcategory, size, unit_cost, list_price, is_active),
-  `dim_customer` (customer_key, customer_id, full_name, gender, age_group,
-  city, loyalty_tier, join_date), `dim_employee` (employee_key, employee_id,
-  full_name, role, hire_date), `dim_payment_method` (payment_key, method_name).
-- Fact: `fact_sales` (sale_line_key, order_id, order_line, date_key,
-  product_key, customer_key, employee_key, payment_key, quantity, unit_price,
-  discount_amount, gross_amount, net_amount, cost_amount, profit_amount,
-  created_at).
-- Generation volume: 2000 customers, 25 employees, 50,000 fact lines,
-  date range 2023-01-01 to 2024-12-31, seed 42. Tables are rebuilt on each run
-  (`reset_table` drops and recreates; namespace `shop_mart` created if absent).
+The legacy star-schema and reporting views from `gen-bookofsales.sql` and
+`views/vw_sales_performance.sql` are replaced by these mart-owned views and are
+archived under `legacy/`.
 
-## 6. Reporting views
+## 5. Stages and agent boundaries
 
-### `views/vw_sales_performance.sql`
+```text
+schema.md + generated data information
+        |
+        |  future Business Insight Discovery agent
+        v
+insights.md  (WHAT: priority, question, purpose, KPIs, columns, visual needs)
+        |
+        |  BI SQL implementation
+        v
+mart.sql     (HOW: Trino CREATE OR REPLACE VIEW in iceberg.<mart_slug>)
+        |
+        |  future dashboard-generation agent
+        v
+Superset datasets/charts/dashboards + dashboard ZIP (separate output)
+```
 
-Trino view `iceberg.reporting.vw_sales_performance`, source
-`iceberg.mart.daily_sales`. Columns:
+- `insights.md` template lives at `docs/templates/insights.md`. Required fields:
+  priority, insight name, business question, description/purpose, KPI formulas,
+  required columns/dimensions, analytical requirements, recommended
+  visualization, Superset color/layout requirements.
+- Current implementation agents must not invent business insights in
+  `insights.md`; that is the future insight-discovery agent's job.
+- The dashboard-generation agent only converts existing `insights.md` entries
+  and existing Trino views into Superset resources and a Superset-compatible
+  dashboard ZIP. It must not invent insights/KPIs or write analytical SQL.
+- Two outputs stay separate: the four-file core package and the future
+  dashboard ZIP. `scripts/package_mart.sh` packages only the four core files
+  into `dist/marts/<mart_slug>.zip`; it must never touch
+  `coffee_shop_analytics.zip` or produce a dashboard ZIP.
 
-- Dimensions: `sale_date`, `sale_year`, `sale_month`,
-  `year_month` (`%Y-%m`), `day_of_week` (1=Monday..7=Sunday), `day_name`.
-- Base measures passed through: `num_purchases`, `num_line_items`,
-  `total_revenue`, `cash_revenue`, `credit_revenue`, `avg_line_value`.
-- Derived: `average_order_value` (total_revenue / num_purchases),
-  `items_per_order` (num_line_items / num_purchases), `cash_percentage`,
-  `credit_percentage` (100 * revenue share of total).
+## 6. Deploy and run mechanics
 
-### `gen-bookofsales.sql` (applied manually, not by `deploy_views.sh`)
+All commands run from `mvp-olap/` with the base stack up:
 
-Trino views in `iceberg.shop_mart`:
+```bash
+# validate one package or all packages (exactly four files, own-schema refs,
+# CREATE OR REPLACE VIEW only, no physical writes in mart.sql)
+python3 scripts/validate_mart.py <mart_slug>
+python3 scripts/validate_mart.py --all
 
-- `v_purchase_ledger` - denormalized fact joined to all dimensions.
-- `v_daily_sales` - per `full_date`: orders, units, revenue, profit.
-- `v_product_performance` - per product: units_sold, revenue, profit.
+# optional convenience: validate -> run generator.py -> apply mart.sql ->
+# list objects in iceberg.<mart_slug>
+PYTHON_BIN=python3 ./scripts/deploy_mart.sh <mart_slug>
 
-## 7. Deploy and run mechanics
+# manual equivalent for one mart
+python3 data_marts/<mart_slug>/generator.py
+docker exec -i trino trino --catalog iceberg --schema <mart_slug> \
+  < data_marts/<mart_slug>/mart.sql
 
-- `deploy_views.sh` (run from `mvp-olap/`):
-  1. `CREATE SCHEMA IF NOT EXISTS reporting` in catalog `iceberg` via `trino`.
-  2. For every `views/*.sql`, pipes the file into
-     `docker exec -i trino trino --catalog iceberg --schema reporting < file`.
-  3. Lists tables in `iceberg.reporting`.
-  New views only need a `views/vw_<name>.sql` file; no script edit needed.
-  Every view SQL should be fully qualified and use `CREATE OR REPLACE VIEW`.
-- `gen_BookOfSales.py` is run from the host (needs `pyiceberg`, `pyarrow`,
-  `faker`) and talks to `localhost:8181` and `localhost:9000`, so the stack
-  must be up.
-- `notebooks/datamart.ipynb` is executed inside the `spark-iceberg` container
-  via Jupyter on port 8888.
+# query a mart view through Trino
+docker exec -i trino trino --execute \
+  "SELECT * FROM iceberg.<mart_slug>.v_<name> LIMIT 5"
 
-## 8. Repo file map
+# package exactly the four core files into dist/marts/<mart_slug>.zip
+./scripts/package_mart.sh <mart_slug>
+```
+
+- `generator.py` requires `pyiceberg` and `pyarrow` in the chosen Python
+  environment (the original host `python3` may not have them; verified in a
+  local virtual environment during migration). The four core files are
+  self-contained and do not require the shell scripts.
+- `deploy_mart.sh` is optional convenience, not mandatory.
+- Re-running generators overwrites data through Iceberg table overwrites;
+  re-running `mart.sql` replaces views. No source drops or purges.
+
+## 7. Legacy archive and live legacy schemas
+
+Archived under `legacy/` (read-only reference; do not execute or edit):
+
+- `legacy/gen_BookOfSales.py` (old shared `iceberg.shop_mart` generator)
+- `legacy/gen-bookofsales.sql` (old `iceberg.shop_mart` views)
+- `legacy/deploy_views.sh` (old `iceberg.reporting` view deployer)
+- `legacy/views/vw_sales_performance.sql` (old reporting view)
+- `legacy/notebooks/datamart.ipynb` (archived copy of the old ledger/mart
+  notebook; the original `notebooks/datamart.ipynb` is root-owned and could
+  not be unlinked by the local user, so it remains in place and must not be
+  executed)
+
+Live legacy namespaces (`iceberg.shop`, `iceberg.mart`, `iceberg.shop_mart`,
+`iceberg.reporting`) still exist in the catalog and were left untouched. New
+marts do not read or write them. Dropping/purging legacy objects requires
+explicit approval of the exact statement and target.
+
+`sheama/BookSalesPannel.md` remains the domain reference.
+`coffee_shop_analytics.zip` remains in place, completely untouched.
+
+## 8. Security and access control (proposed, NOT applied)
+
+Current live state (investigated 2026-12-20):
+
+- Trino server/CLI version 484; Trino runs unauthenticated with only
+  `trino/catalog/iceberg.properties` and no `/etc/trino/access-control.properties`,
+  no `iceberg.security` setting, and no grants (`SHOW GRANTS` empty).
+- The REST catalog fixture is unauthenticated on port 8181 and stores metadata
+  in JDBC SQLite (`jdbc:sqlite:/tmp/iceberg_catalog.db`); warehouse is
+  `s3://warehouse/`. View endpoints are exposed (Trino stores views as
+  `SECURITY DEFINER` with metadata locations under `s3://warehouse/`).
+- Because REST and S3 credentials are locally hardcoded/unauthenticated, direct
+  REST/S3 access remains a residual isolation limitation even if Trino is
+  locked down.
+
+Why not a blanket `iceberg.security=READ_ONLY`:
+
+- Trino needs metadata writes to create/replace views in the mart schema, so a
+  blanket read-only setting would block the view deployment path.
+- Trino's built-in file-based access control cannot distinguish `CREATE VIEW`
+  from `CREATE TABLE`/`DROP TABLE`/`ALTER TABLE` for ownership grants (all use
+  the `OWNERSHIP` privilege) and cannot sufficiently restrict table procedures.
+- OPA (or an equivalent external policy engine) is the recommended direction
+  because it can evaluate statement-level/contextual rules. Implementing it
+  requires adding authentication and an OPA service/config, which is not
+  approved and not applied.
+
+Proposed permissions (future, after auth/OPA design approval):
+
+- Per-mart BI deployment identity: can create/replace views only in its own
+  `iceberg.<mart_slug>` schema, and cannot modify physical tables/data.
+- Superset identity: can query views read-only (SELECT only), no DDL/DML.
+- No Trino identity may create/modify/delete physical tables or data in
+  mart schemas.
+- No cross-mart write identity; no identity can write across mart schemas.
+
+Until that is implemented, isolation relies on process controls: generator-owned
+table writes, validator-enforced own-schema references, Trino-only view DDL in
+`mart.sql`, no physical writes from Trino in working rules, and review.
+
+## 9. Repo file map
 
 | Path | Purpose | Notes |
 |---|---|---|
+| `data_marts/<mart_slug>/` | Independent four-file data mart packages | 8 marts present |
+| `data_marts/README.md` | Package layout and commands | Outside individual packages |
+| `data_marts/*/generator.py` | Per-mart physical tables + synthetic data | REST catalog, overwrite, fixed seed |
+| `data_marts/*/mart.sql` | Per-mart Trino analytical views | `CREATE OR REPLACE VIEW`, own schema only |
+| `data_marts/*/schema.md` | Per-mart schema/grain/business rules | Keep aligned with generator |
+| `data_marts/*/insights.md` | Per-mart insight backlog template | Do not invent insights yet |
+| `docs/templates/insights.md` | Required insight entry template | Future insight-discovery output |
+| `scripts/validate_mart.py` | Four-file + isolation validation | Rejects missing/extra files |
+| `scripts/deploy_mart.sh` | Optional validate/generate/apply convenience | Not mandatory for core files |
+| `scripts/package_mart.sh` | Packages four core files to `dist/marts/` | Never includes dashboard ZIP |
+| `legacy/` | Archived old notebook/generators/views | Read-only reference; do not execute |
+| `legacy/README.md` | Archive map and warnings | Includes ZIP protection |
 | `docker-compose.yml` | Active stack definition | Canonical |
 | `docker-compose copy.yml` | Stale duplicate of an older compose | Legacy; ignore |
-| `deploy_views.sh` | Applies `views/*.sql` to Trino | Executable |
-| `views/vw_sales_performance.sql` | Reporting view | Depends on missing `iceberg.mart.daily_sales` |
 | `trino/catalog/iceberg.properties` | Trino Iceberg REST catalog | Do not rename catalog |
-| `gen_BookOfSales.py` | PyIceberg star-schema generator | Rebuilds tables |
-| `gen-bookofsales.sql` | Star-schema Trino views | Manual apply |
-| `notebooks/datamart.ipynb` | Ledger + mart generator | Contains destructive drop helper |
-| `notebooks/.ipynb_checkpoints/` | Jupyter checkpoint | Auto-generated |
 | `sheama/BookSalesPannel.md` | Domain spec (Persian) | Directory name is misspelled; treat as `schema` |
 | `docker/` | Superset docker assets (stock Superset repo) | `docker/.env` holds dev config |
 | `db/coffee_shop.duckdb/` | Empty directory; intended DuckDB file mount | Mount target expects a file |
 | `warehouse/` | Mount point for Spark local warehouse | Likely empty |
-| `coffee_shop_analytics.zip` | Archive of unknown contents | Untracked artifact; do not delete |
-| `AGENTS.md`, `docs/`, `opencode.json` | Agent operating docs | Added 2026-12-20 |
-| `docs/git-workflow.md` | Commit convention, staging rules, changelog categories | Added 2026-12-20 |
+| `coffee_shop_analytics.zip` | Archive of unknown contents | Untouched; never delete/modify/move/unpack/include |
+| `notebooks/` | Legacy notebook mount/checkpoints | Original root-owned notebook remains; archived copy in `legacy/` |
+| `AGENTS.md`, `docs/`, `opencode.json` | Agent operating docs | Updated 2026-12-20 |
 | `../CHANGELOG.md` | Categorized git history (title-only, generated) | Repo root; never edit by hand |
 | `../scripts/update_changelog.py` | Rebuilds `CHANGELOG.md` from `git log` | stdlib only; `--check` validates |
 
 Repo-root items outside this part (read-only reference): `../mvp-oltp/pannels/*.html`
 (operational panel prototypes), `../utils/`, `../docker-compose.yml`.
 
-## 9. Known gaps and drift (check before building on them)
+## 10. Known gaps and drift (check before building on them)
 
 | # | Gap | Effect | Suggested handling |
 |---|---|---|---|
-| 1 | Two data models coexist: ledger (`shop.*`/`mart.*`) and star schema (`shop_mart.*`) | Ambiguous source of truth for new work | Decide canonical model with the user; record in `decisions.md` |
-| 2 | `views/vw_sales_performance.sql` reads `iceberg.mart.daily_sales`, which no script creates | Deploying the view fails or resolves to nothing | Align view source with chosen model; confirm before changing |
-| 3 | Notebook uses Spark `demo` catalog, Trino reads REST catalog | Notebook tables may not appear in Trino/Superset | Verify in live stack, then route Spark writes through REST |
+| 1 | Trino/REST unauthenticated; fine-grained access control not implemented | Any client could bypass intended read-only/view-only rules | Implement auth + OPA only after explicit approval; see section 8 |
+| 2 | Legacy live schemas still exist (`iceberg.shop`, `mart`, `shop_mart`, `reporting`) | Old data remains queryable but is not part of new marts | Keep isolated; drop only with explicit exact-statement approval |
+| 3 | `notebooks/datamart.ipynb` original remains root-owned | Cannot move/unlink without elevated permission; archived copy exists in `legacy/notebooks/` | Do not execute original; ask user/admin if original path must be removed |
 | 4 | `db/coffee_shop.duckdb` is a directory, not a file | Superset mount may fail or be an empty DB | Mention to user; do not silently replace data |
-| 5 | `deploy_views.sh` applies only `views/`; `gen-bookofsales.sql` is manual | Star-schema views can drift from generator | Decide how to apply views (separate script or move files) |
-| 6 | Superset dashboards/datasets live only in Postgres volume | Lost on `docker compose down -v`; not in git | Export via Superset UI/CLI if versioning is wanted |
-| 7 | Working tree has deleted files `mvp-olap/generate_data.py`, `mvp-olap/t.py` | Git shows staged/unstaged deletions | Do not restore without asking |
+| 5 | Superset dashboards/datasets live only in Postgres volume; none in repo | Lost on `docker compose down -v`; not versioned | Future dashboard-generation stage must create/export separate assets |
+| 6 | `insights.md` files contain only templates | No business insights/KPIs discovered yet | Future Business Insight Discovery agent fills them from `schema.md` and data |
+| 7 | Working tree has unrelated `.gitignore` modification and deleted `generate_data.py` / `t.py` | Must not be committed with task work | Leave untouched; report if asked |
 | 8 | Local dev credentials in compose and `.env` | Insecure outside local | Do not spread to production config |
-| 9 | No tests, CI, scheduler, or ingestion job | Changes only verified manually | Add verification commands to PR/plan; no pipeline assumptions |
-| 10 | Working-tree `.gitignore` ends with `*` (pre-existing, uncommitted) | New files are ignored by git; staging needs `git add -f <path>` | Do not edit `.gitignore`; stage intended new paths explicitly |
+| 9 | No tests, CI, scheduler, or ingestion job | Changes verified manually/live | Add verification commands to PR/plan; no pipeline assumptions |
+| 10 | Working-tree `.gitignore` ends with `*` (pre-existing, uncommitted) | New files ignored by git; staging needs `git add -f <path>` | Do not edit `.gitignore`; stage intended new paths explicitly |
+| 11 | `coffee_shop_analytics.zip` is untracked/ignored and must stay untouched | Accidental ZIP operations could corrupt requirement | Never delete, modify, move, replace, unpack, or package it |
 
-## 10. Where new things go
+## 11. Where new things go
 
-- New reporting view: `views/vw_<name>.sql` (fully qualified
-  `iceberg.reporting.vw_<name>`), then run `deploy_views.sh`.
-- New mart: add a transform in the notebook (or a new script) writing
-  `<catalog>.mart.<name>` with overwrite semantics; document it in section 5.
-- New seed generator: a standalone script next to `gen_BookOfSales.py`, using
-  the REST catalog config style already present, with reset/overwrite logic.
+- New data mart: create `data_marts/<mart_slug>/` with exactly the four files;
+  run validator; optionally deploy with `scripts/deploy_mart.sh`.
+- New insight template: `docs/templates/insights.md` (future insight agent
+  fills each mart's `insights.md`; current agents do not invent insights).
+- New analytical view: add `CREATE OR REPLACE VIEW
+  iceberg.<mart_slug>.v_<name>` statements to that mart's `mart.sql` only.
+- New generator: self-contained `generator.py` in that mart package using the
+  REST catalog config style already present, `MART_SCHEMA = "<mart_slug>"`,
+  fixed seed, and overwrite semantics.
+- New core package archive: `./scripts/package_mart.sh <mart_slug>` ->
+  `dist/marts/<mart_slug>.zip` (exactly the four files).
 - New Trino catalog: `trino/catalog/<name>.properties`; never shadow `iceberg`.
 - New docs/decisions: append to `docs/decisions.md`; update sections here.
 
-## 11. Conventions
+## 12. Conventions
 
 - Everything (docs, comments, SQL aliases) in English; UI text may be Persian.
-- SQL: explicit column lists, `CREATE OR REPLACE VIEW`, fully qualified names,
-  lowercase snake_case, views prefixed `vw_`.
+- Reply to the user in English (explicit requirement).
+- SQL: explicit column lists, `CREATE OR REPLACE VIEW`, fully qualified
+  `iceberg.<mart_slug>.<object>` names, lowercase snake_case, new mart views
+  prefixed `v_`.
 - Date keys/dates: ISO `YYYY-MM-DD`; timestamps stored as text
-  `YYYY-MM-DD HH:MM:SS` in the ledger model.
-- Money: integer minor units in the ledger model. (Existing `avg_cost` is REAL
-  per the spec; do not change schema types without agreement.)
+  `YYYY-MM-DD HH:MM:SS` in ledger-shaped marts.
+- Money: integer minor units in ledger-shaped marts; star-schema mart uses
+  `decimal(10,2)` as documented in its `schema.md`. Existing `avg_cost` is
+  REAL/double per the spec; do not change schema types without agreement.
 - Idempotency: re-running generators/views must be safe (overwrite / replace).
-- Validation: prefer querying via `docker exec -i trino trino ...` and pasting
-  real output as evidence; never claim runtime state you did not check.
+- Validation: prefer `python3 scripts/validate_mart.py --all` and querying via
+  `docker exec -i trino trino ...` with real output as evidence; never claim
+  runtime state you did not check.
 - Git/changelog: Conventional Commits, atomic commits, title-only categorized
   `CHANGELOG.md` generated from git history; full rules in
   `docs/git-workflow.md`.
 
-## 12. Git history and changelog
+## 13. Git history and changelog
 
 - Commits follow `docs/git-workflow.md`: `type(scope): summary`, one logical
   change per commit, explicit staging, direct on `main`.
