@@ -5,6 +5,7 @@ Format: `- YYYY-MM-DD - <type>(<scope>): <title> (<short-hash>)`.
 
 ## Features
 
+- 2026-12-20 - feat(mart): add independent data mart packages and tooling (48f35ef)
 - 2026-12-09 - feat(newinit): init again. (6abe678)
 - 2026-12-09 - feat(save): add all information mvp-olap. (98853f3)
 - 2026-12-09 - feat(website): update version 0.2 booksalespannel. (176ad8d)
