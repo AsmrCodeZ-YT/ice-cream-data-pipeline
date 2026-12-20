@@ -21,6 +21,10 @@ Format: `- YYYY-MM-DD - <type>(<scope>): <title> (<short-hash>)`.
 - 2026-12-20 - docs(olap): add git workflow rules and changelog generator (d356e97)
 - 2026-12-20 - docs(olap): add agent operating docs and opencode config (8225021)
 
+## Maintenance
+
+- 2026-12-20 - chore(repo): remove obsolete legacy and unused files (c9782da)
+
 ## Other
 
 - 2026-12-04 - Initial commit (65b5733)
