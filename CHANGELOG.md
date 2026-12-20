@@ -10,6 +10,10 @@ Format: `- YYYY-MM-DD - <type>(<scope>): <title> (<short-hash>)`.
 - 2026-12-09 - feat(website): update version 0.2 booksalespannel. (176ad8d)
 - 2026-12-09 - feat(website): add pannels - booksalespannel,salespannel (99fbbe7)
 
+## Refactoring
+
+- 2026-12-20 - refactor(olap): archive legacy model files (d6f7926)
+
 ## Documentation
 
 - 2026-12-20 - docs(olap): add git workflow rules and changelog generator (d356e97)
